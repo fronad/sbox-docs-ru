@@ -1,37 +1,41 @@
-# s&box docs
+# Документация s&box
 
-This repository contains the documentation source files for s&box, which is viewed on [sbox.game/dev/doc](https://sbox.game/dev/doc).
+Этот репозиторий содержит переведённые исходные файлы документации s&box, которая доступна на [fronad.github.io/sbox-docs-ru/docs](https://fronad.github.io/sbox-docs-ru/docs/index.html). (Оригинал на английском: [sbox.game/dev/doc](https://sbox.game/dev/doc).)
 
-Documentation is written in Markdown and synced onto sbox.game after it's pushed to master.
+Документация написана на Markdown и автоматически публикуется на GitHub Pages.
 
-## Local preview
+<!-- TRANSLATION-PROGRESS:START -->
+Прогресс перевода рассчитывается автоматически.
+<!-- TRANSLATION-PROGRESS:END -->
 
-With the .NET SDK installed, install DocFX once:
+## Локальный предпросмотр
+
+Если у вас установлен .NET SDK, один раз установите DocFX:
 
 ```powershell
 dotnet tool install --global docfx
 ```
 
-From this repository, build and serve the pages:
+Из корня этого репозитория соберите документацию и запустите локальный сервер:
 
 ```powershell
 docfx build docfx.json
 docfx serve _site --hostname localhost --port 8080
 ```
 
-Open <http://localhost:8080/docs/animation/animgraph/index.html> for the AnimGraph guide. Rebuild after editing, then refresh your browser. The generated `_site` folder is ignored by Git.
+Откройте <http://localhost:8080/docs/animation/animgraph/index.html>, чтобы посмотреть руководство по AnimGraph. После правок пересоберите документацию и обновите страницу в браузере. Сгенерированная папка `_site` игнорируется Git.
 
-The [local theme](templates/sbox/public) extends DocFX's Modern template with sbox.game's article styling and Slang highlighting. It opens in dark mode by default. Use the theme menu to switch to light mode or follow your system settings. Some custom Markdown features only render on sbox.game.
+[Локальная тема](templates/sbox/public) расширяет шаблон DocFX Modern оформлением статей sbox.game и подсветкой синтаксиса Slang. По умолчанию она открывается в тёмной теме. В меню тем можно переключиться на светлую или следовать системным настройкам. Некоторые особые возможности Markdown отображаются только на sbox.game.
 
-## Contributing
+## Участие в проекте
 
-Anyone can contribute to the documentation by making a pull request. Some guidelines:
+Любой может внести вклад в перевод, создав pull request. Несколько рекомендаций:
 
-* Good English, grammar and spelling
-* Keep it simple, don't overexplain concepts
-* We're documenting s&box, we don't need pages on how to install Visual Studio or Blender
-* Review your own pull request before marking it as ready to review
+* Хороший, понятный русский язык: грамматика и орфография.
+* Придерживайтесь оригинальной документации и только переводите. Если хотите добавить то, чего нет в английской версии, сначала откройте pull request в оригинальный репозиторий, а после его обновления вносите изменения сюда.
+* Использовать ИИ для перевода и форматирования разрешено, но обязательно проверяйте исходник и результат на достоверность.
+* Прежде чем отметить pull request как готовый к ревью, сами просмотрите свои изменения.
 
-## License
+## Лицензия
 
-This project is licensed under [Creative Commons Attribution 4.0](LICENSE).
+Проект распространяется по лицензии [Creative Commons Attribution 4.0](LICENSE).
