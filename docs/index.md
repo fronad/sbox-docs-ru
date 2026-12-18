@@ -1,32 +1,32 @@
 ---
-title: "S&box Documentation"
+title: "Документация S&box"
 icon: "🍌"
 created: 2023-10-26
 updated: 2026-12-15
 ---
+<!-- translation-status: complete -->
+# Документация S&box
 
-# S&box Documentation
+s&box ‒ это бесплатная игра-песочница с редактором для создания игр, карт и дополнений. Стройте мир в редакторе сцен, добавляйте поведение с помощью C# или визуальных скриптов и делитесь своими работами в [Steam Workshop](https://steamcommunity.com/app/590830/workshop/).
 
-s&box is a free-to-play sandbox game with an editor for making games, maps and addons. Build a world in the scene editor, add behaviour with C# or visual scripting, and share your work on the [Steam Workshop](https://steamcommunity.com/app/590830/workshop/).
+## Начало работы
 
-## Getting Started
+[Установите редактор](/getting-started/installation.md) и [создайте свой первый проект](/getting-started/first-project.md). Если вы создаёте что-то для уже существующей игры, начните с [типов проектов](/getting-started/project-types/index.md).
 
-[Install the editor](/getting-started/installation.md) and [make your first project](/getting-started/first-project.md). If you're building something for an existing game, start with [project types](/getting-started/project-types/index.md).
+## Создание игры
 
-## Building a game
+- [Сцены и GameObjects](/scene/index.md) объясняют, как собрать уровень и наделить объекты поведением с помощью компонентов.
+- [Код](/code/index.md) охватывает C#, скрипты и горячую перезагрузку (hotloading). Вы можете редактировать компонент во время работы игры и видеть изменения без перезапуска.
+- [ActionGraph](/actiongraph/index.md) позволяет визуально соединять действия прямо в редакторе.
+- [Рендеринг](/rendering/index.md) охватывает материалы, шейдеры Slang, эффекты и постобработку.
+- [Сетевая игра](/networking/index.md) охватывает многопользовательские игры и выделенные серверы.
 
-- [Scenes and GameObjects](/scene/index.md) explain how to put a level together and give objects behaviour with components.
-- [Code](/code/index.md) covers C#, scripts and hotloading. You can edit a component while the game runs and see your changes without restarting.
-- [ActionGraph](/actiongraph/index.md) lets you connect actions visually in the editor.
-- [Rendering](/rendering/index.md) covers materials, Slang shaders, effects and post-processing.
-- [Networking](/networking/index.md) covers multiplayer games and dedicated servers.
+Классы, методы и свойства можно найти в [справочнике API](https://sbox.game/api).
 
-Look up classes, methods and properties in the [API reference](https://sbox.game/api).
+## Публикация
 
-## Publishing
+[Опубликуйте свой проект](/getting-started/publishing.md), чтобы поделиться им с игроками s&box. Если вы хотите распространять отдельный исполняемый файл, прочитайте [Экспорт отдельного приложения](/exporting/index.md): там описаны требования к одобрению и лицензированию.
 
-[Publish your project](/getting-started/publishing.md) to share it with s&box players. To distribute a separate executable, read [Exporting Standalone](/exporting/index.md) for the approval and licensing requirements.
+## Сообщения о проблемах
 
-## Reporting Issues
-
-[Reporting Errors](/getting-started/reporting-errors.md) explains where to find logs and what to include in a [bug report](https://github.com/Facepunch/sbox-public/issues).
+[Сообщения об ошибках](/getting-started/reporting-errors.md) объясняют, где искать логи и что включить в [отчёт об ошибке](https://github.com/Facepunch/sbox-public/issues).
