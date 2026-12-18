@@ -1,0 +1,115 @@
+name: Upstream Documentation Notifications
+
+on:
+  schedule:
+    - cron: "15 9 * * 1-5"
+      timezone: "Europe/Belgrade"
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: upstream-docs-monitor
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Check upstream changes
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OWNER: ${{ github.repository_owner }}
+
+        run: |
+          set -euo pipefail
+
+          echo "Fetching official documentation..."
+
+          git remote add upstream https://github.com/Facepunch/sbox-docs.git
+
+          git fetch --no-tags upstream master:refs/remotes/upstream/master
+
+          UPSTREAM_SHA=$(git rev-parse upstream/master)
+
+          echo "Latest upstream: $UPSTREAM_SHA"
+
+          ISSUES=$(gh issue list \
+            --state all \
+            --limit 100 \
+            --json body,createdAt)
+
+          LAST_SHA=$(printf '%s' "$ISSUES" | jq -r '
+            [
+              .[] |
+              select((.body // "") | contains("<!-- upstream-sha:"))
+            ]
+            | sort_by(.createdAt)
+            | if length == 0 then ""
+              else
+                (last | .body |
+                  try capture("<!-- upstream-sha: (?<sha>[0-9a-f]{40}) -->").sha
+                  catch "")
+              end
+          ')
+
+          if [ -z "$LAST_SHA" ]; then
+            LAST_SHA=$(git merge-base HEAD "$UPSTREAM_SHA")
+          fi
+
+          echo "Last notified: $LAST_SHA"
+
+          if [ "$LAST_SHA" = "$UPSTREAM_SHA" ]; then
+            echo "No new commits."
+            exit 0
+          fi
+
+          if git diff --quiet "$LAST_SHA" "$UPSTREAM_SHA" -- docs docfx.json; then
+            echo "No documentation changes."
+            exit 0
+          fi
+
+          CHANGES=$(git diff --name-status "$LAST_SHA" "$UPSTREAM_SHA" -- docs docfx.json)
+
+          COMPARE_URL="https://github.com/Facepunch/sbox-docs/compare/${LAST_SHA}...${UPSTREAM_SHA}"
+
+          BODY=$(cat <<EOF
+          ## Обнаружены изменения в официальной документации s&box!
+
+          Facepunch обновили исходники документации.
+
+          ### Изменённые файлы
+
+          \`\`\`text
+          $CHANGES
+          \`\`\`
+
+          ### Сравнение версий
+
+          [Посмотреть изменения в оригинальном репозитории]($COMPARE_URL)
+
+          ### Что делать?
+
+          Проверь изменённые страницы и обнови соответствующие переводы непосредственно в папке docs/.
+
+          Это уведомление не изменяет твои файлы.
+
+          <!-- upstream-sha: $UPSTREAM_SHA -->
+          EOF
+          )
+
+          gh issue create \
+            --title "[Upstream] Обновления документации s&box" \
+            --body "$BODY" \
+            --assignee "$OWNER"
+
+          echo "Notification issue created."
