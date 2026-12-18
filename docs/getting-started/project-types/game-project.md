@@ -1,20 +1,21 @@
 ---
-title: "Game Project"
+title: "Проект игры"
 icon: "🕹️"
 created: 2024-10-03
 updated: 2026-12-15
 ---
+<!-- translation-status: complete -->
 
-# Game Project
+# Проект игры
 
-A game project defines its own gameplay, scenes and settings. Choose **Game - Empty** for a [small starting scene](/getting-started/first-project.md) or **Game - Player Controller** for examples of player movement.
+Проект игры определяет собственную игровую механику, сцены и настройки. Выберите **Game - Empty** для [небольшой стартовой сцены](/getting-started/first-project.md) или **Game - Player Controller** для примеров движения игрока.
 
-## Startup scene
+## Стартовая сцена
 
-Set the **Startup Scene** in the project's **Game Setup** settings. It can be a playable level or an intro scene that [loads another scene](/scene/scenes/loading.md) when you're ready.
+Задайте **Startup Scene** в настройках **Game Setup** проекта. Это может быть игровой уровень или вступительная сцена, которая [загружает другую сцену](/scene/scenes/loading.md), когда вы будете готовы.
 
-To show a custom menu when someone selects your game in s&box, configure a [Menu Scene](/platform/menu-scene.md).
+Чтобы показать пользовательское меню, когда кто-то выбирает вашу игру в s&box, настройте [Menu Scene](/platform/menu-scene.md).
 
-## Maps
+## Карты
 
-When a player starts your game with a map, the map takes the place of the startup scene. Put objects you need on every map, such as your HUD and game manager, in a [System Scene](/scene/scenes/system-scenes.md). For code that runs across an entire scene, use a [GameObjectSystem](/scene/gameobjectsystem.md).
+Когда игрок запускает вашу игру с картой, карта занимает место стартовой сцены. Помещайте объекты, нужные на каждой карте, например ваш HUD и игровой менеджер, в [System Scene](/scene/scenes/system-scenes.md). Для кода, который выполняется в рамках всей сцены, используйте [GameObjectSystem](/scene/gameobjectsystem.md).

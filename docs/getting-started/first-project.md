@@ -1,29 +1,30 @@
 ---
-title: "Your First Project"
+title: "Ваш первый проект"
 icon: "🚀"
 created: 2026-04-09
 updated: 2026-12-15
 ---
+<!-- translation-status: complete -->
 
-# Your First Project
+# Ваш первый проект
 
-Make a cube jump when you press a button. You'll use a physics object from the starter scene and add one C# component.
+Заставьте куб прыгать при нажатии кнопки. Вы используете физический объект из стартовой сцены и добавите один компонент C#.
 
-## Create a game
+## Создание игры
 
-Open the [s&box editor](/getting-started/installation.md), choose **New Project** and select **Game - Empty**. Give your game a title, choose a location and click **Create**.
+Откройте [редактор s&box](/getting-started/installation.md), выберите **New Project** и укажите **Game - Empty**. Дайте игре название, выберите расположение и нажмите **Create**.
 
-![Game - Empty selected in the project window](./images/creating-a-project.png)
+![Game - Empty, выбранный в окне создания проекта](./images/creating-a-project.png)
 
-Open `scenes/minimal.scene` in the Asset Browser if it isn't already open. Select **Cube** in the Hierarchy and look at its components in the Inspector.
+Откройте `scenes/minimal.scene` в Asset Browser, если он ещё не открыт. Выберите **Cube** в Hierarchy и посмотрите на его компоненты в Inspector.
 
-- **Model Renderer** draws the cube.
-- **Collider - Box** gives it a collision shape.
-- **Rigid Body** lets gravity act on it.
+- **Model Renderer** отрисовывает куб.
+- **Collider - Box** задаёт ему форму столкновения.
+- **Rigid Body** позволяет на него действовать гравитации.
 
-## Make the cube jump
+## Заставьте куб прыгать
 
-Create `JumpingCube.cs` in your project's `Code` folder and save the following code.
+Создайте `JumpingCube.cs` в папке `Code` вашего проекта и сохраните следующий код.
 
 ```csharp
 using Sandbox;
@@ -42,14 +43,14 @@ public sealed class JumpingCube : Component
 }
 ```
 
-Select **Cube** again, click **Add Component** and search for **Jumping Cube**. Add it and save the scene.
+Снова выберите **Cube**, нажмите **Add Component** и найдите **Jumping Cube**. Добавьте его и сохраните сцену.
 
-## Try it
+## Проверьте
 
-Press **Play**, click inside the game view and press **Jump** (Space by default). The cube should pop up and fall back onto the plane. Each press gives it another push, even in midair.
+Нажмите **Play**, щёлкните внутри окна игры и нажмите **Jump** (по умолчанию — Space). Куб должен подпрыгнуть и упасть обратно на плоскость. Каждое нажатие даёт ему новый импульс, даже в воздухе.
 
-`OnUpdate` runs every frame. [Input.Pressed](/gameplay/input/index.md) returns true once per press. Multiplying the impulse by the body's mass gives heavy and light cubes the same change in speed.
+`OnUpdate` выполняется каждый кадр. [Input.Pressed](/gameplay/input/index.md) возвращает true один раз за нажатие. Умножение импульса на массу тела даёт тяжёлым и лёгким кубам одинаковое изменение скорости.
 
-While the game is running, change `250f` to `350f` and save the file. Let the cube land, then press Jump again. It should go higher. That's [hotloading](/code/advanced-topics/hotloading.md).
+Пока игра запущена, измените `250f` на `350f` и сохраните файл. Дайте кубу приземлиться, затем снова нажмите Jump. Он должен подпрыгнуть выше. Это [hotloading](/code/advanced-topics/hotloading.md).
 
-Next, [explore the scene](/getting-started/explore-engine.md) and try the component on another object.
+Затем [изучите сцену](/getting-started/explore-engine.md) и попробуйте применить компонент к другому объекту.

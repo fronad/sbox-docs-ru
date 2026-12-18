@@ -1,32 +1,33 @@
 ---
-title: "Explore the Engine"
+title: "Изучение движка"
 icon: "🔍"
 created: 2026-04-09
 updated: 2026-12-15
 ---
+<!-- translation-status: complete -->
 
-# Explore the Engine
+# Изучение движка
 
-Open the project from [Your First Project](/getting-started/first-project.md). Its starting level, `scenes/minimal.scene`, is a [scene](/scene/scenes/index.md). The scene stores the objects in the level and the settings you give them in the editor.
+Откройте проект из раздела [Ваш первый проект](/getting-started/first-project.md). Его стартовый уровень, `scenes/minimal.scene`, — это [сцена](/scene/scenes/index.md). Сцена хранит объекты уровня и настройки, заданные им в редакторе.
 
 ## GameObjects
 
-The camera, sun, ground plane and cubes in the Hierarchy are all [GameObjects](/scene/gameobject.md). Each has a position, rotation and scale. Move a cube with the editor's transform tools and watch its position change in the Inspector.
+Камера, солнце, плоскость земли и кубы в Hierarchy — всё это [GameObjects](/scene/gameobject.md). Каждый из них имеет позицию, поворот и масштаб. Переместите куб инструментами трансформации редактора и наблюдайте, как его позиция меняется в Inspector.
 
-You can also drag one GameObject onto another in the Hierarchy to make it a child. Move the parent in the editor and its children move with it.
+Вы также можете перетащить один GameObject на другой в Hierarchy, чтобы сделать его дочерним. Переместите родителя в редакторе, и его дочерние объекты двинутся вместе с ним.
 
-## Components
+## Компоненты
 
-[Components](/scene/components/index.md) give each GameObject its behaviour. Select **Cube** and change the **Tint** on its **Model Renderer**. The cube changes colour, but its collision shape stays the same. The **Collider - Box** component controls that separately.
+[Компоненты](/scene/components/index.md) задают поведение каждому GameObject. Выберите **Cube** и измените **Tint** у **Model Renderer**. Куб изменит цвет, но форма столкновения останется прежней. За неё отдельно отвечает компонент **Collider - Box**.
 
-Try adding your **Jumping Cube** component to **Cube (1)**. Press **Play** and press **Jump**. Both cubes now respond to the same input. Each copy of the component finds the Rigidbody on its own GameObject.
+Попробуйте добавить компонент **Jumping Cube** к **Cube (1)**. Нажмите **Play** и нажмите **Jump**. Теперь оба куба реагируют на один и тот же ввод. Каждая копия компонента находит Rigidbody на своём GameObject.
 
-## Try another project
+## Попробуйте другой проект
 
-The **Game - Player Controller** template includes examples of first-person, third-person and top-down controls. Create a separate project with that template and inspect the [Player Controller](/scene/components/reference/player-controller.md) to see how movement and camera settings fit together.
+Шаблон **Game - Player Controller** включает примеры управления от первого лица, от третьего лица и сверху. Создайте отдельный проект с этим шаблоном и изучите [Player Controller](/scene/components/reference/player-controller.md), чтобы понять, как связаны движение и настройки камеры.
 
-## Next steps
+## Дальнейшие шаги
 
-- [Scene Mapping](/editor/mapping/index.md) covers building a level in the scene editor.
-- [Prefabs](/scene/prefabs/index.md) let you reuse a configured GameObject across scenes.
-- [Loading scenes](/scene/scenes/loading.md) explains how to switch levels or load a Workshop map.
+- [Создание карт (Scene Mapping)](/editor/mapping/index.md) описывает построение уровня в редакторе сцен.
+- [Префабы](/scene/prefabs/index.md) позволяют повторно использовать настроенный GameObject в разных сценах.
+- [Загрузка сцен](/scene/scenes/loading.md) объясняет, как переключать уровни или загружать карту Workshop.

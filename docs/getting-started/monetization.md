@@ -1,31 +1,32 @@
 ---
-title: "Monetization"
+title: "Монетизация"
 icon: "💸"
 created: 2025-02-07
 updated: 2026-12-15
 ---
+<!-- translation-status: complete -->
 
-# Monetization
+# Монетизация
 
-The Play Fund pays approved games and maps a share of a daily pool based on player activity. You can see [Play Fund earnings across s&box](https://sbox.game/metrics/playfund).
+Play Fund выплачивает одобренным играм и картам долю ежедневного пула в зависимости от активности игроков. Вы можете посмотреть [доходы Play Fund по всему s&box](https://sbox.game/metrics/playfund).
 
-## Apply to the Play Fund
+## Заявка в Play Fund
 
-Applications are tied to a game or map package on sbox.game. Publishing a Workshop item alone doesn't enrol it in the fund.
+Заявки привязаны к пакету игры или карты на sbox.game. Публикация элемента Workshop сама по себе не включает его в фонд.
 
-1. Open your game or map's settings on [sbox.game](https://sbox.game/) and select **PlayFund**. You'll need permission to edit your organization's finances to apply.
-2. Complete the checklist. It covers release status, organization age, player count and the information on your package page.
-3. Explain what players do in your game or map, what makes it distinctive and what it adds to s&box.
-4. Select **Apply to PlayFund** to submit it for review.
+1. Откройте настройки вашей игры или карты на [sbox.game](https://sbox.game/) и выберите **PlayFund**. Чтобы подать заявку, вам нужно разрешение на редактирование финансов вашей организации.
+2. Заполните контрольный список. Он охватывает статус выпуска, возраст организации, количество игроков и информацию на странице вашего пакета.
+3. Объясните, что игроки делают в вашей игре или карте, что делает её особенной и что она привносит в s&box.
+4. Выберите **Apply to PlayFund**, чтобы отправить заявку на рассмотрение.
 
-Make sure you have permission to use all of the content in your submission. We don't approve low-quality or predatory games, games that reward idle time, UI-based games or reskins of existing games.
+Убедитесь, что у вас есть разрешение на использование всего контента в вашей заявке. Мы не одобряем некачественные или хищнические игры, игры, вознаграждающие за простой, игры на основе UI или перекрашенные копии существующих игр.
 
-## After applying
+## После подачи заявки
 
-We review each application. Your package starts earning only after approval. Check **Discussion** on the application for feedback. If we request changes, make them and select **Resubmit for review**.
+Мы рассматриваем каждую заявку. Ваш пакет начинает зарабатывать только после одобрения. Следите за обратной связью в разделе **Discussion** заявки. Если мы запросим изменения, внесите их и выберите **Resubmit for review**.
 
-## Earnings and payment rules
+## Доходы и правила выплат
 
-Open **Monetization** on your organization's page to see earnings. Set up your own payment details under **Payment Settings** in your profile. The minimum payout is $100.
+Откройте **Monetization** на странице вашей организации, чтобы увидеть доходы. Настройте свои платёжные данные в разделе **Payment Settings** вашего профиля. Минимальная сумма выплаты — $100.
 
-Your organization's **Payment Rules** determine how earnings are split. To use a different split for one approved game or map, open its **PlayFund** page and select **Create Custom Rules**.
+**Payment Rules** вашей организации определяют, как делится доход. Чтобы использовать другое разделение для одной одобренной игры или карты, откройте её страницу **PlayFund** и выберите **Create Custom Rules**.

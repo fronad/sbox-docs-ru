@@ -1,38 +1,39 @@
 ---
-title: "Staging Branch"
+title: "Ветка Staging"
 icon: "🧪"
 created: 2026-05-27
 updated: 2026-12-15
 ---
+<!-- translation-status: complete -->
 
-# Staging Branch
+# Ветка Staging
 
-The Staging Branch in s&box is a separate version of s&box where new updates and features are tested before being released to the main build. It's essentially the experimental build, allowing us to identify bugs and performance issues with help from developers and players who opt in.
+Staging Branch в s&box — это отдельная версия s&box, в которой новые обновления и функции тестируются перед выпуском в основную сборку. По сути, это экспериментальная сборка, позволяющая нам выявлять ошибки и проблемы производительности с помощью разработчиков и игроков, которые на неё переключаются.
 
-By using this branch, you can provide feedback and report bugs directly to the developers. It's a great way to get involved in the development process and help shape future updates.
+Используя эту ветку, вы можете оставлять отзывы и сообщать об ошибках напрямую разработчикам. Это отличный способ принять участие в процессе разработки и повлиять на будущие обновления.
 
-It's also a good idea to test your projects on the staging branch before an update goes live. This gives you a chance to catch and fix any issues ahead of time, so your project is ready when the update rolls out to everyone.
+Также стоит тестировать свои проекты в ветке staging перед выходом обновления. Это даёт вам возможность заранее обнаружить и исправить проблемы, чтобы ваш проект был готов, когда обновление станет доступно всем.
 
-## How to Opt In
+## Как переключиться
 
-1. Open Steam
-2. Right-click **s&box** in your library
-3. Select **Properties**
-4. Go to the **Betas** tab
-5. From the dropdown, select the **staging** branch
-6. Steam will download the update automatically
+1. Откройте Steam
+2. Щёлкните правой кнопкой по **s&box** в библиотеке
+3. Выберите **Properties**
+4. Перейдите на вкладку **Betas**
+5. В раскрывающемся списке выберите ветку **staging**
+6. Steam автоматически скачает обновление
 
-Repeat these steps for both the game and the editor if you want the staging version of each.
+Повторите эти шаги и для игры, и для редактора, если хотите получить staging-версию каждого из них.
 
-## Reporting Feedback & Bugs
+## Отзывы и сообщения об ошибках
 
-For any feedback and bugs you might find along the way, report them on the [sbox-public issue tracker](https://github.com/Facepunch/sbox-public/issues). This ensures we collect the important information to help us fix it.
+О любых отзывах и ошибках, которые вы обнаружите в процессе, сообщайте в [трекере задач sbox-public](https://github.com/Facepunch/sbox-public/issues). Это гарантирует, что мы соберём важную информацию, чтобы помочь нам всё исправить.
 
-To take part in more discussion, join [discord.gg/sbox](https://discord.gg/sbox) and stay updated on staging changes.
+Чтобы участвовать в обсуждениях, присоединяйтесь к [discord.gg/sbox](https://discord.gg/sbox) и следите за изменениями в staging.
 
-## Things to Keep in Mind
+## Что следует учитывать
 
-- Staging may be less stable than the main branch
-- Your projects should still work, but expect occasional breaking changes
-- Back up your work before switching if you're mid-project
-- You can switch back to the main branch at any time using the same steps above
+- Ветка staging может быть менее стабильной, чем основная
+- Ваши проекты должны по-прежнему работать, но возможны эпизодические критические изменения
+- Сделайте резервную копию работы перед переключением, если вы в середине проекта
+- Вы можете вернуться к основной ветке в любой момент, используя те же шаги

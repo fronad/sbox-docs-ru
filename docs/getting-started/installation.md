@@ -1,29 +1,30 @@
 ---
-title: "Download & Install"
+title: "Загрузка и установка"
 icon: "📥"
 created: 2026-04-09
 updated: 2026-12-15
 ---
+<!-- translation-status: complete -->
 
-# Download & Install
+# Загрузка и установка
 
-[Get s&box for free on Steam](https://store.steampowered.com/app/590830/sbox/). You only need the game to play. To make games, maps or addons, install the editor too.
+[Получите s&box бесплатно в Steam](https://store.steampowered.com/app/590830/sbox/). Игра нужна только для того, чтобы играть. Чтобы создавать игры, карты или дополнения, установите также редактор.
 
-## Install the editor
+## Установка редактора
 
-1. Add **s&box** to your Steam library and install it.
-2. In **Library**, open the filter above your games list and enable **Tools**.
-3. Search for **s&box** and install **s&box editor** under **Tools**.
-4. Launch **s&box editor** and [create your first project](/getting-started/first-project.md).
+1. Добавьте **s&box** в свою библиотеку Steam и установите его.
+2. В разделе **Library** (библиотека) откройте фильтр над списком игр и включите **Tools**.
+3. Найдите **s&box** и установите **s&box editor** в разделе **Tools**.
+4. Запустите **s&box editor** и [создайте свой первый проект](/getting-started/first-project.md).
 
-![The s&box editor under Tools in the Steam library](./images/launch-the-editor-from-your-steam-library.png)
+![Редактор s&box в разделе Tools библиотеки Steam](./images/launch-the-editor-from-your-steam-library.png)
 
-The game and editor run natively on Windows and Linux. See [System Requirements](/getting-started/system-requirements.md) for hardware and driver requirements.
+Игра и редактор работают нативно на Windows и Linux. Требования к оборудованию и драйверам см. в разделе [Системные требования](/getting-started/system-requirements.md).
 
-## Reopen a project
+## Повторное открытие проекта
 
-Open the editor and select your project from the welcome screen. On Windows you can also open the project's `.sbproj` file directly.
+Откройте редактор и выберите проект на экране приветствия. В Windows также можно открыть файл `.sbproj` проекта напрямую.
 
-## Building from source
+## Сборка из исходного кода
 
-To work on the engine itself, follow the [sbox-public setup instructions](https://github.com/Facepunch/sbox-public#readme). The repository includes the C# engine, editor and tools. Setup downloads the native binaries for your platform.
+Чтобы работать над самим движком, следуйте [инструкциям по настройке sbox-public](https://github.com/Facepunch/sbox-public#readme). Репозиторий содержит движок на C#, редактор и инструменты. При настройке скачиваются нативные бинарные файлы для вашей платформы.

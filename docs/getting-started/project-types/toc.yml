@@ -1,5 +1,5 @@
 items:
-- name: Addon Project
+- name: Проект дополнения
   href: addon-project.md
-- name: Game Project
+- name: Проект игры
   href: game-project.md

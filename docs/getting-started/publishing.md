@@ -1,64 +1,65 @@
 ---
-title: "Publishing"
+title: "Публикация"
 icon: "☁️"
 created: 2026-10-27
 updated: 2026-12-15
 ---
+<!-- translation-status: complete -->
 
-# Publishing
+# Публикация
 
-Open the project menu in the editor's title bar and choose **Publish..** to share your project on the Steam Workshop.
+Откройте меню проекта в строке заголовка редактора и выберите **Publish..**, чтобы поделиться проектом в Steam Workshop.
 
-- For a **game**, review the files included in the upload using the publishing wizard.
-- For an **addon**, use the [Workshop Publisher](/getting-started/project-types/addon-project.md#publishing) to create or update the item for your target game.
-- To share a folder of editable assets with other creators, [publish an asset pack](/assets/asset-workshop.md#publish-a-pack) from the Asset Browser.
+- Для **игры** просмотрите файлы, включаемые в загрузку, с помощью мастера публикации.
+- Для **дополнения** используйте [Workshop Publisher](/getting-started/project-types/addon-project.md#publishing), чтобы создать или обновить элемент для целевой игры.
+- Чтобы поделиться папкой редактируемых ресурсов с другими авторами, [опубликуйте пакет ресурсов](/assets/asset-workshop.md#publish-a-pack) из Asset Browser.
 
-## Only Publish Referenced Assets
+## Публиковать только используемые ресурсы
 
-With **Only publish referenced assets** enabled, your game only ships the assets it actually uses instead of everything in your project. This keeps dev assets and unreleased content out of downloads.
+При включённой опции **Only publish referenced assets** ваша игра включает только те ресурсы, которые действительно использует, вместо всего содержимого проекта. Это не даёт служебным ресурсам и невыпущенному контенту попасть в загрузки.
 
-You'll find the option in **Project Settings > Publishing**, and in the **Review Published Content** step of the publishing wizard. Both show a preview of what will be included and excluded before you upload.
+Опция находится в **Project Settings > Publishing**, а также на шаге **Review Published Content** мастера публикации. Оба варианта показывают предварительный просмотр того, что будет включено и исключено, до загрузки.
 
 ![](./images/publishing-settings.png)
 
-### What gets included
+### Что включается
 
-These are included automatically, along with everything they reference directly or indirectly:
+Следующее включается автоматически вместе со всем, на что оно прямо или косвенно ссылается:
 
-* Scenes configured in Game Setup (the startup scenes and [system scene](/scene/scenes/system-scenes.md))
-* Assets referenced by your project settings
-* Everything in the `Resources/` folder
-* Anything matching your **Resource Files** rules
+* Сцены, настроенные в Game Setup (стартовые сцены и [системная сцена](/scene/scenes/system-scenes.md))
+* Ресурсы, на которые ссылаются настройки вашего проекта
+* Всё содержимое папки `Resources/`
+* Всё, что соответствует вашим правилам **Resource Files**
 
-For example, a prefab in `Assets/Resources/` brings its models, materials and textures with it, even if they live outside that folder.
+Например, префаб в `Assets/Resources/` приносит с собой свои модели, материалы и текстуры, даже если они находятся вне этой папки.
 
-### Assets loaded from code
+### Ресурсы, загружаемые из кода
 
-Code isn't scanned for dependencies. If you load an asset from code that nothing else references, it won't be published unless you include it yourself. There are two ways to do that:
+Код не сканируется на зависимости. Если вы загружаете из кода ресурс, на который больше ничего не ссылается, он не будет опубликован, если вы не включите его сами. Есть два способа сделать это:
 
-* Put it in the `Resources/` folder at the root of your assets. Everything in there is included.
-* Add a rule to **Resource Files**.
+* Поместите его в папку `Resources/` в корне ваших ресурсов. Всё, что там находится, включается.
+* Добавьте правило в **Resource Files**.
 
-`Resources/` is just a publishing convention, so load paths keep the folder name:
+`Resources/` — это лишь соглашение о публикации, поэтому пути загрузки сохраняют имя папки:
 
 ```csharp
 var hat = Model.Load( "resources/models/hat.vmdl" );
 ```
 
-Only the top-level `Resources/` folder counts. `Assets/old/Resources/` is not included automatically.
+Учитывается только папка `Resources/` верхнего уровня. `Assets/old/Resources/` не включается автоматически.
 
-### Warnings & suggestions
+### Предупреждения и рекомендации
 
-The **Warnings & suggestions** list above the preview flags assets your game might need but that are currently excluded. It picks up paths from your code, simple interpolated paths like `$"crabs/crab{number}.vmdl"`, and `ResourceLibrary.GetAll<T>()` queries.
+Список **Warnings & suggestions** над предварительным просмотром отмечает ресурсы, которые могут понадобиться вашей игре, но сейчас исключены. Он находит пути в вашем коде, простые интерполированные пути вроде `$"crabs/crab{number}.vmdl"` и запросы `ResourceLibrary.GetAll<T>()`.
 
-Click **Include** on a warning to add its suggested rule, or **Add recommended** to add all of them at once. These are suggestions only, so review them before publishing.
+Нажмите **Include** рядом с предупреждением, чтобы добавить предложенное правило, или **Add recommended**, чтобы добавить все сразу. Это лишь рекомендации, поэтому просмотрите их перед публикацией.
 
-### Resource Files rules
+### Правила Resource Files
 
-Rules work similar to a `.gitignore`, except a plain path includes and `!` excludes.
+Правила работают похоже на `.gitignore`, но простой путь включает, а `!` исключает.
 
 ```text
-# every scene except dev and test scenes, but keep the tutorial
+# все сцены, кроме dev- и тестовых сцен, но сохранить обучающую
 scenes/*.scene
 !scenes/dev*.scene
 !scenes/tests/

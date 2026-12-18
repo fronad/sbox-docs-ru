@@ -1,21 +1,21 @@
 items:
-- name: Download & Install
+- name: Загрузка & установка
   href: installation.md
-- name: System Requirements
+- name: Системные требования
   href: system-requirements.md
-- name: Your First Project
+- name: Ваш первый проект
   href: first-project.md
-- name: Explore the Engine
+- name: Изучение движка
   href: explore-engine.md
-- name: Project Types
+- name: Типы проектов
   href: project-types/
-- name: Publishing
+- name: Публикация
   href: publishing.md
-- name: Monetization
+- name: Монетизация
   href: monetization.md
-- name: Reporting Errors
+- name: Сообщения об ошибках
   href: reporting-errors.md
-- name: FAQ
+- name: Часто задаваемые вопросы (FAQ)
   href: faq.md
-- name: Staging Branch
+- name: Ветка Staging
   href: staging-branch.md

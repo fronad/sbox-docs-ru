@@ -1,38 +1,39 @@
 ---
-title: "FAQ"
+title: "Часто задаваемые вопросы (FAQ)"
 icon: "ℹ️"
 created: 2024-02-13
 updated: 2026-12-15
 ---
+<!-- translation-status: complete -->
 
-# FAQ
+# Часто задаваемые вопросы (FAQ)
 
-## How do I get it?
+## Как его получить?
 
-s&box is free to play. [Get it on Steam](https://store.steampowered.com/app/590830/sbox/). If you want to make a game or addon, [install the editor](/getting-started/installation.md) from the **Tools** section of your Steam library.
+s&box бесплатен. [Получите его в Steam](https://store.steampowered.com/app/590830/sbox/). Если вы хотите создать игру или дополнение, [установите редактор](/getting-started/installation.md) из раздела **Tools** вашей библиотеки Steam.
 
-## What can I make?
+## Что я могу создать?
 
-Start a [game project](/getting-started/project-types/game-project.md) to make your own game. To add a map, tool or other content to an existing game, including Sandbox Mode, start an [addon project](/getting-started/project-types/addon-project.md).
+Начните [проект игры](/getting-started/project-types/game-project.md), чтобы создать свою игру. Чтобы добавить карту, инструмент или другой контент в существующую игру, включая Sandbox Mode, начните [проект дополнения](/getting-started/project-types/addon-project.md).
 
-## Do I need to know C#?
+## Нужно ли мне знать C#?
 
-You can build a scene with the editor's built-in components and use [ActionGraph](/actiongraph/index.md) for visual scripting. For custom game logic, write [C# components](/scene/components/index.md). Addons can also use [script files](/code/scripting/script-files.md).
+Вы можете собрать сцену из встроенных компонентов редактора и использовать [ActionGraph](/actiongraph/index.md) для визуального скриптинга. Для собственной игровой логики пишите [компоненты на C#](/scene/components/index.md). Дополнения также могут использовать [файлы скриптов](/code/scripting/script-files.md).
 
-## Does s&box use Steam Workshop?
+## Использует ли s&box Steam Workshop?
 
-Yes. Players can find games, maps and addons on the [Steam Workshop](https://steamcommunity.com/app/590830/workshop/). You can also share folders of source assets with other creators through the [Asset Workshop](/assets/asset-workshop.md).
+Да. Игроки могут находить игры, карты и дополнения в [Steam Workshop](https://steamcommunity.com/app/590830/workshop/). Вы также можете делиться папками исходных ресурсов с другими авторами через [Asset Workshop](/assets/asset-workshop.md).
 
-## Can I earn money from my game?
+## Могу ли я зарабатывать на своей игре?
 
-If your package has a **PlayFund** page on sbox.game, you can [apply to the Play Fund](/getting-started/monetization.md). We review each application before it can earn money.
+Если у вашего пакета есть страница **PlayFund** на sbox.game, вы можете [подать заявку в Play Fund](/getting-started/monetization.md). Мы рассматриваем каждую заявку, прежде чем она сможет приносить деньги.
 
-You can also [submit clothing to the Steam Workshop](/assets/clothing/publishing-clothing.md#publishing-to-steam-workshop) for consideration in the store.
+Вы также можете [отправить одежду в Steam Workshop](/assets/clothing/publishing-clothing.md#publishing-to-steam-workshop) на рассмотрение в магазин.
 
-## Can I release my game separately?
+## Могу ли я выпустить свою игру отдельно?
 
-Yes. Standalone distribution is in preview and requires approval from Valve and a license from Facepunch. See [Exporting Standalone](/exporting/index.md) before planning a release.
+Да. Распространение отдельного приложения находится в предварительной версии и требует одобрения Valve и лицензии от Facepunch. См. [Экспорт отдельного приложения](/exporting/index.md) перед планированием выпуска.
 
-## Can I run it on Linux?
+## Могу ли я запустить его на Linux?
 
-Yes. The game and editor both run natively on Linux. Check the [system requirements](/getting-started/system-requirements.md) for supported hardware and drivers.
+Да. Игра и редактор работают нативно на Linux. Проверьте [системные требования](/getting-started/system-requirements.md) для поддерживаемого оборудования и драйверов.

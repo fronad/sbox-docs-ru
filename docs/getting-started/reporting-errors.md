@@ -1,49 +1,50 @@
 ---
-title: "Reporting Errors"
+title: "Сообщения об ошибках"
 icon: "🚨"
 created: 2024-01-18
 updated: 2026-12-15
 ---
+<!-- translation-status: complete -->
 
-# Reporting Errors
+# Сообщения об ошибках
 
-Report bugs on the [sbox-public issue tracker](https://github.com/Facepunch/sbox-public/issues). Search for an existing report first. In the editor you can also choose **Help > Report a Bug**.
+Сообщайте об ошибках в [трекере задач sbox-public](https://github.com/Facepunch/sbox-public/issues). Сначала поищите существующий отчёт. В редакторе также можно выбрать **Help > Report a Bug**.
 
-## What to include
+## Что включить
 
-- Whether the problem happens in the game or the editor, your operating system and whether you're on the [staging branch](/getting-started/staging-branch.md).
-- The steps to reproduce it, what you expected and what happened instead.
-- The game, map or project you used. If a particular asset causes the problem, include a small example you can share.
-- The log from the affected session. For graphics problems, include your GPU model and driver version.
+- Происходит ли проблема в игре или в редакторе, ваша операционная система и используете ли вы [ветку staging](/getting-started/staging-branch.md).
+- Шаги для воспроизведения проблемы, что вы ожидали и что произошло на самом деле.
+- Игра, карта или проект, которые вы использовали. Если проблему вызывает конкретный ресурс, приложите небольшой пример, которым можно поделиться.
+- Лог из затронутого сеанса. Для проблем с графикой укажите модель видеокарты и версию драйвера.
 
-## Error logs
+## Логи ошибок
 
-Choose **Help > Open Log Folder** in the editor. You can also right-click s&box in Steam, choose **Manage > Browse local files** and open the `logs` folder.
+Выберите **Help > Open Log Folder** в редакторе. Также можно щёлкнуть правой кнопкой по s&box в Steam, выбрать **Manage > Browse local files** и открыть папку `logs`.
 
-![Opening the installation folder from Steam](./images/error-logs.png)
+![Открытие папки установки из Steam](./images/error-logs.png)
 
-The game writes to `sbox.log` and the editor writes to `sbox-dev.log`. If you've restarted since the error, check the dated logs for the right session. Review the log for private information before attaching it to a public issue.
+Игра записывает данные в `sbox.log`, а редактор — в `sbox-dev.log`. Если вы перезапускали приложение после ошибки, проверьте датированные логи нужного сеанса. Просмотрите лог на наличие личной информации, прежде чем прикреплять его к публичной задаче.
 
-If you're pasting an error from the console, include the stack trace as text so we can search it.
+Если вы вставляете ошибку из консоли, приложите трассировку стека текстом, чтобы мы могли её найти.
 
-## Hard crashes
+## Жёсткие падения
 
-If the game or editor closes unexpectedly, include the time of the crash and your SteamID64 so we can find the matching crash report. Steps to reproduce the crash help us narrow down the cause.
+Если игра или редактор неожиданно закрываются, укажите время падения и ваш SteamID64, чтобы мы могли найти соответствующий отчёт о падении. Шаги для воспроизведения падения помогают сузить причину.
 
-## Common errors
+## Частые ошибки
 
 ### Steam Not Found
 
-![Steam Not Found error](./images/steam-not-found.png)
+![Ошибка Steam Not Found](./images/steam-not-found.png)
 
-Start Steam, sign in and launch the game or editor from your Steam library. If it still fails, restart Steam and verify the app's installed files.
+Запустите Steam, войдите и запустите игру или редактор из библиотеки Steam. Если это не помогает, перезапустите Steam и проверьте целостность установленных файлов приложения.
 
 ### Failed to initialize Vulkan
 
-![Vulkan initialization error](./images/failed-to-initialize-vulkan.png)
+![Ошибка инициализации Vulkan](./images/failed-to-initialize-vulkan.png)
 
-Check the [minimum GPU requirements](/getting-started/system-requirements.md). Your graphics driver needs to support Vulkan 1.3. Update the driver for the GPU running s&box. If your laptop has both integrated and dedicated graphics, check both drivers.
+Проверьте [минимальные требования к видеокарте](/getting-started/system-requirements.md). Ваш драйвер видеокарты должен поддерживать Vulkan 1.3. Обновите драйвер для видеокарты, на которой работает s&box. Если в вашем ноутбуке есть и встроенная, и дискретная графика, проверьте оба драйвера.
 
-### Linux and Proton
+### Linux и Proton
 
-The game and editor have native Linux builds. If you've forced Proton in Steam, clear the override under **Properties > Compatibility** and try again. If the problem also happens on the native build, include your distribution and driver version in the report.
+Игра и редактор имеют нативные сборки для Linux. Если вы принудительно включили Proton в Steam, сбросьте переопределение в **Properties > Compatibility** и попробуйте снова. Если проблема возникает и в нативной сборке, укажите в отчёте ваш дистрибутив и версию драйвера.

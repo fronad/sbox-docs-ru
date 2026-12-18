@@ -1,22 +1,23 @@
 ---
-title: "Project Types"
+title: "Типы проектов"
 icon: "📂"
 created: 2024-10-03
 updated: 2026-12-15
 ---
+<!-- translation-status: complete -->
 
-# Project Types
+# Типы проектов
 
-Choose a template when you create a project. A [game](/getting-started/project-types/game-project.md) defines its own rules and startup scene. An [addon](/getting-started/project-types/addon-project.md) adds content or behaviour to an existing game.
+Выберите шаблон при создании проекта. [Игра](/getting-started/project-types/game-project.md) определяет свои собственные правила и стартовую сцену. [Дополнение](/getting-started/project-types/addon-project.md) добавляет контент или поведение в существующую игру.
 
-| Template | Use it to |
+| Шаблон | Для чего использовать |
 | --- | --- |
-| **Game - Empty** | Build a game from a small scene with a camera, lighting and physics objects. |
-| **Game - Player Controller** | Try first-person, third-person and top-down controls. |
-| **Map** | Build a map that works across games. |
-| **Sandbox Game Addon** | Add content such as entities or spawnlists to Sandbox Mode. |
-| **Addon** | Make an addon for a specific target game. |
+| **Game - Empty** | Создать игру из небольшой сцены с камерой, освещением и физическими объектами. |
+| **Game - Player Controller** | Попробовать управление от первого лица, от третьего лица и сверху. |
+| **Map** | Создать карту, которая работает в разных играх. |
+| **Sandbox Game Addon** | Добавить в Sandbox Mode контент, например сущности (entities) или списки спавна (spawnlists). |
+| **Addon** | Создать дополнение для конкретной целевой игры. |
 
-## The project file
+## Файл проекта
 
-The `.sbproj` file stores the project's title, type and settings. Open it in the editor to work on the project.
+Файл `.sbproj` хранит название проекта, тип и настройки. Откройте его в редакторе, чтобы работать над проектом.
