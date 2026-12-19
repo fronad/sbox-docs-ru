@@ -1,100 +1,101 @@
 ---
-title: "Components"
+title: "Компоненты"
 icon: "🧩"
 created: 2023-11-14
 updated: 2026-09-03
 ---
+<!-- translation-status: complete -->
 
-# Components
+# Компоненты
 
-A Component is added to a GameObject to provide functionality. This functionality can vary wildly.
+Компонент добавляется к GameObject, чтобы обеспечить функциональность. Эта функциональность может быть самой разной.
 
-You could add a component that renders a model at the GameObject's position. Or you could add a component that created a physics object at the GameObject's position.
+Вы можете добавить компонент, который рендерит модель в позиции GameObject. Или добавить компонент, который создаёт физический объект в позиции GameObject.
 
-You can create your own components too. This is how games are programmed. For example, you could write a component that moved an object forward when the Forward key is held down.
+Вы также можете создавать свои компоненты. Именно так программируются игры. Например, вы можете написать компонент, который двигает объект вперёд, пока удерживается клавиша Forward.
 
 
-# Adding Components
+# Добавление компонентов
 
-To add a component to a GameObject in editor, select the GameObject and then click on Add Component in the inspector.
+Чтобы добавить компонент к GameObject в редакторе, выберите GameObject и нажмите Add Component в инспекторе.
 
-To add a component to a GameObject in code
+Чтобы добавить компонент к GameObject в коде
 
 ```csharp
-// Create
+// Создать
 var modelRenderer = go.AddComponent<ModelRenderer>();
 
-// Set up
+// Настроить
 modelRenderer.Model = Model.Load( "models/dev/box.vmdl" );
 modelRenderer.Tint = Color.Red;
 ```
 
-You can also GetOrAddComponent if you want it to exist if it doesn't already.
+Вы также можете использовать GetOrAddComponent, если хотите, чтобы компонент существовал, даже если его ещё нет.
 
 ```csharp
-// Get or create
+// Получить или создать
 var modelRenderer = go.GetOrAddComponent<ModelRenderer>();
 
-// Set up
+// Настроить
 modelRenderer.Model = Model.Load( "models/dev/box.vmdl" );
 modelRenderer.Tint = Color.Green;
 ```
 
-# Querying Components
+# Запрос компонентов
 
-You can query a GameObject for components in multiple different ways.
+Вы можете запрашивать компоненты у GameObject несколькими способами.
 
 ```csharp
-// Get a multiple components of the same type
+// Получить несколько компонентов одного типа
 var x = go.GetComponents<ModelRenderer>();
 
-// Get a single component from a gameobject
+// Получить один компонент с GameObject
 var x = go.GetComponent<ModelRenderer>();
 
-// Get a single component from a gameobject, and its children
+// Получить один компонент с GameObject и его дочерних объектов
 var x = go.GetComponentInChildren<ModelRenderer>();
 
-// Get all components from a gameobject, and its children
+// Получить все компоненты с GameObject и его дочерних объектов
 var x = go.GetComponentsInChildren<ModelRenderer>();
 
-// Get all components from a gameobject's ancestors and itself
+// Получить все компоненты с предков GameObject и с него самого
 var x = go.GetComponentsInParent<ModelRenderer>();
 
-// Get a single component from a gameobject's ancestors and itself
+// Получить один компонент с предков GameObject и с него самого
 var x = go.GetComponentInParent<ModelRenderer>();
 ```
 
-# Specialized Queries
+# Специализированные запросы
 
-If you're wanting to go even more granular:
+Если хотите ещё более детально:
 
 ```csharp
-// Get disabled components in ancestors
+// Получить отключённые компоненты у предков
 var x = go.Components.Get<ModelRenderer>( FindMode.Disabled | FindMode.InAncestors );
 
-// Get all enabled components in ancestors and self
+// Получить все включённые компоненты у предков и у себя
 var x = go.Components.GetAll<ModelRenderer>( FindMode.Enabled | FindMode.InAncestors | FindMode.InSelf );
 
-// Get all components on a gameobject
+// Получить все компоненты на GameObject
 var x = go.Components.GetAll();
 ```
 
-# Component References
+# Ссылки на компоненты
 
-You can get component references as variables in two main ways.
+Вы можете получать ссылки на компоненты как переменные двумя основными способами.
 
 ```csharp
-// Creates a property in the inspector, you can drag any ModelRenderer from the scene in to reference it
+// Создаёт свойство в инспекторе; вы можете перетащить любой ModelRenderer со сцены, чтобы сослаться на него
 [Property] ModelRenderer BodyRenderer { get; set; }
 
-// References the first ModelRenderer on the same GameObject as this component, or creates one if none exist
+// Ссылается на первый ModelRenderer на том же GameObject, что и этот компонент, или создаёт его, если такого нет
 [RequireComponent] ModelRenderer BodyRenderer { get; set; }
 ```
 
 
-# Removing Components
+# Удаление компонентов
 
-To remove a component from a GameObject, you call Destroy(). You cannot reuse this component - at this point it is destroyed forever and you should stop using it.
+Чтобы удалить компонент с GameObject, вызовите Destroy(). Вы не можете использовать этот компонент повторно — на этом он уничтожен навсегда, и вам следует прекратить его использовать.
 
 ```csharp
 var depthOfField = GetComponent<DepthOfField>();
@@ -102,6 +103,6 @@ depthOfField.Destroy();
 ```
 
 
-# Destroying GameObject from Component
+# Удаление GameObject из компонента
 
-`DestroyGameObject()`, nice and easy. You can also use `GameObject.Destroy()` if you want.
+`DestroyGameObject()` — просто и удобно. Также можно использовать `GameObject.Destroy()`, если хотите.

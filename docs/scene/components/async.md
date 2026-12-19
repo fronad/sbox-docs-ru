@@ -1,33 +1,34 @@
 ---
-title: "Async"
+title: "Асинхронность"
 icon: "🧵"
 created: 2023-12-28
 updated: 2024-10-03
 ---
+<!-- translation-status: complete -->
 
-# Async
+# Асинхронность
 
-By default, async tasks in s&box run on the main thread. They operate a lot like coroutines, making them the perfect replacement.
+По умолчанию асинхронные задачи в s&box выполняются в главном потоке. Они работают во многом как корутины, что делает их идеальной заменой.
 
 
-# Using Async
+# Использование async
 
-To make a method asynchronous, you do it like this..
+Чтобы сделать метод асинхронным, делайте так..
 
 ```csharp
 async Task PrintSomething( float waitSeconds, string message )
 {
-	// wait for this amount of seconds
+	// подождать указанное количество секунд
 	await Task.DelaySeconds( waitSeconds );
 
-	// Print it
+	// Вывести это
 	Log.Info( message );
 }
 ```
 
-Components have a special Task property with some extra helper functions (like `DelayRealtimeSeconds`).
+У компонентов есть специальное свойство Task с некоторыми дополнительными вспомогательными функциями (например, `DelayRealtimeSeconds`).
 
-As you can see, if a task is async, you can await it.
+Как видите, если задача асинхронная, её можно ожидать через await.
 
 ```csharp
 async Task LerpSize( float seconds, Vector3 to, Easing.Function easer )
@@ -39,7 +40,7 @@ async Task LerpSize( float seconds, Vector3 to, Easing.Function easer )
 	{
 		var size = Vector3.Lerp( from, to, easer( timeSince / seconds ) );
 		WorldScale = size;
-		await Task.Frame(); // wait one frame
+		await Task.Frame(); // подождать один кадр
 	}
 }
  
@@ -49,26 +50,26 @@ await LerpSize( 1.0f, Vector3.One * 3.0f, Easing.EaseInOut );
 ```
 
 
-# Multiple Async
+# Несколько асинхронных задач
 
-Tasks can orchestrate and do multiple tasks at once. This feels like multithreading but it's not.
+Задачи могут организовывать и выполнять несколько задач одновременно. Это ощущается как многопоточность, но это не она.
 
 ```csharp
 async Task DoMultipleThings()
 {
-	// notice no await here
+	// обратите внимание, здесь нет await
 	Task taskOne = PrintSomething( 2.0f, "One" );
 	Task taskTwo = PrintSomething( 3.0f, "Two" );
 
-	// wait for both these tasks
+	// дождаться обеих задач
 	await Task.WhenAll( taskOne, taskTwo );
 }
 ```
 
 
-# Returning Values
+# Возврат значений
 
-Async Tasks can return values too. 
+Асинхронные задачи также могут возвращать значения.
 
 ```csharp
 async Task<string> GetKanyeQuote()
@@ -88,29 +89,29 @@ async Task PrintKanyeQuote()
 ```
 
 
-# Cooperating with synchronous code
+# Совместная работа с синхронным кодом
 
-This is all cool, but how do you call these async functions from your regular functions?  
+Всё это хорошо, но как вызывать эти асинхронные функции из обычных функций?
 
 ```csharp
 protected override void OnEnabled()
 {
-	// here the _ just tells the compiler that we don't care about the task
+	// здесь _ просто сообщает компилятору, что нам не важна задача
 	_ = DoMultipleThings();
 }
 ```
 
-But what if from synchronous code you want to use the value?
+Но что, если из синхронного кода вы хотите использовать значение?
 
 ```csharp
 protected override void OnEnabled()
 {
-    // Will run async and run this Action when the task finishes
+    // Выполнится асинхронно и вызовет это действие, когда задача завершится
     GetKanyeQuote().ContinueWith( task => Log.Info( $"Kanye: {task.Result}" ) );
 }
 ```
 
-But what if I want to do it more stupidly?
+А что, если я хочу сделать это ещё глупее?
 
 ```csharp
 Task<string> getQuoteTask;
@@ -131,23 +132,23 @@ protected override void OnUpdate()
 ```
 
 
-# Being Responsible
+# Ответственность
 
-Something to be thinking of is what happens when your GameObject is destroyed or disabled while you're waiting. 
+Стоит подумать о том, что происходит, когда ваш GameObject уничтожается или отключается, пока вы ждёте.
 
-When implementing things yourself you should be considerate of this.. the async method isn't guaranteed to stop just because the GameObject or Component is gone. 
+При самостоятельной реализации следует учитывать это.. асинхронный метод не гарантированно остановится просто потому, что GameObject или Component исчез.
 
 
 :::info
-We do somewhat handle this internally, when awaiting a method in Component.Task we will automatically cancel the task if the GameObject turns invalid.
+Внутри мы отчасти обрабатываем это: при ожидании метода в Component.Task мы автоматически отменяем задачу, если GameObject становится невалидным.
 
 :::
 
 
-# Common Errors
+# Частые ошибки
 
-A common async error is letting tasks stack up. 
+Частая асинхронная ошибка — позволять задачам накапливаться.
 
-For example, if you have a system where a user presses space, it waits a second, then shoots a button.. you need to handle a user pressing that button multiple times during that second. You need to handle the user dying during that second.
+Например, если у вас есть система, в которой пользователь нажимает пробел, она ждёт секунду, а затем стреляет кнопкой.. вам нужно обрабатывать нажатие этой кнопки пользователем несколько раз в течение этой секунды. Вам нужно обрабатывать смерть пользователя в течение этой секунды.
 
-Maybe you want to not launch a new async task if the user firing task is running. Maybe you want to cancel the firing task and start it again (use a `CancellationToken` maybe).
+Может быть, вы хотите не запускать новую асинхронную задачу, если задача стрельбы пользователя уже выполняется. Может быть, вы хотите отменить задачу стрельбы и запустить её заново (возможно, с `CancellationToken`).

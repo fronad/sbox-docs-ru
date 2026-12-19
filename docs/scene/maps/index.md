@@ -1,22 +1,23 @@
 ---
-title: "Hammer Maps"
+title: "Карты Hammer"
 icon: "🗺️"
 created: 2026-04-11
 updated: 2026-12-09
 ---
+<!-- translation-status: complete -->
 
-# Hammer Maps
+# Карты Hammer
 
-Loading maps, map entities, and how maps interact with networking.
+Загрузка карт, сущности карт и то, как карты взаимодействуют с сетевым взаимодействием.
 
-## [Loading Maps](/scene/scenes/loading.md)
+## [Загрузка карт](/scene/scenes/loading.md)
 
-Loading and changing maps, and the `MapInstance` component for legacy maps.
+Загрузка и смена карт, а также компонент `MapInstance` для устаревших карт.
 
-## [Map Entities](/scene/maps/map-entities.md)
+## [Сущности карты](/scene/maps/map-entities.md)
 
-How Hammer entities become GameObjects, and handling your own entity types.
+О том, как сущности Hammer становятся GameObjects, и как обрабатывать собственные типы сущностей.
 
-## [Networking](/scene/maps/networking.md)
+## [Сетевое взаимодействие](/scene/maps/networking.md)
 
-What in a map is networked, what isn't, and what happens when a client joins.
+Что в карте передаётся по сети, что нет, и что происходит при присоединении клиента.

@@ -1,67 +1,68 @@
 ---
-title: "Instance Overrides"
+title: "Переопределения экземпляра"
 icon: "💱"
 created: 2025-08-01
 updated: 2025-08-01
 ---
+<!-- translation-status: complete -->
 
-# Instance Overrides
+# Переопределения экземпляра
 
-Prefab instance overrides allow you to customize individual instances of a prefab without affecting the original prefab or other instances. This lets you create variations of the same prefab while maintaining the connection to the original template.
+Переопределения экземпляров префаба позволяют настраивать отдельные экземпляры префаба, не затрагивая исходный префаб или другие экземпляры. Это позволяет создавать вариации одного и того же префаба, сохраняя связь с исходным шаблоном.
 
-When you modify a property, add a component, or change the hierarchy of a prefab instance, these changes are stored as overrides. The instance remembers what's different from the original prefab while still receiving updates when the prefab itself changes.
+Когда вы изменяете свойство, добавляете компонент или меняете иерархию экземпляра префаба, эти изменения сохраняются как переопределения. Экземпляр помнит, чем он отличается от исходного префаба, но при этом продолжает получать обновления, когда сам префаб изменяется.
 
-# Visual Indicators
+# Визуальные индикаторы
 
-In the scene hierarchy, prefab instances with overrides are clearly marked to show their modified state.
+В иерархии сцены экземпляры префабов с переопределениями явно помечены, чтобы показать их изменённое состояние.
 
 ![](./images/visual-indicators-1.png)
 
-Overridden properties and components are highlighted in the inspector, making it easy to see what's been customized on each instance.
+Переопределённые свойства и компоненты подсвечиваются в инспекторе, так что легко увидеть, что было настроено в каждом экземпляре.
 
 ![](./images/visual-indicators.png)
 
-# Types of Overrides
+# Типы переопределений
 
-## Property Overrides
+## Переопределения свойств
 
-Change any property value on GameObjects or Components within the prefab instance. Position, rotation, scale, component properties, and GameObject settings can all be overridden.
+Измените любое значение свойства у GameObjects или Components внутри экземпляра префаба. Позиция, поворот, масштаб, свойства компонентов и настройки GameObject — всё это можно переопределить.
 
 ![](./images/property-overrides.png)
 
-## Component Additions
+## Добавление компонентов
 
-Add new components to GameObjects within the prefab instance. These components only exist on this specific instance.
+Добавляйте новые компоненты к GameObjects внутри экземпляра префаба. Эти компоненты существуют только в этом конкретном экземпляре.
 
 ![](./images/component-additions.png)
 
-## GameObject Additions
+## Добавление GameObjects
 
-Add new child GameObjects to the prefab instance hierarchy. These children are unique to this instance.
+Добавляйте новые дочерние GameObjects в иерархию экземпляра префаба. Эти дочерние объекты уникальны для данного экземпляра.
 
 ![](./images/gameobject-additions.png)
 
-# Managing Overrides
+# Управление переопределениями
 
-The inspector and scene hierarchy provides controls to manage overrides on individual properties and objects:
+Инспектор и иерархия сцены предоставляют элементы управления для управления переопределениями отдельных свойств и объектов:
 
 ![](./images/managing-overrides-1.png)
 
 
 ![](./images/managing-overrides.png)
 
-## Reverting Overrides
+## Откат переопределений
 
-Right-click on any overridden property or object and select `Revert Override` to restore the original prefab value. You can also revert all overrides on a GameObject or the entire prefab instance.
+Щёлкните правой кнопкой по любому переопределённому свойству или объекту и выберите `Revert Override`, чтобы восстановить исходное значение префаба. Вы также можете откатить все переопределения на GameObject или на всём экземпляре префаба.
 
-## Applying Overrides
+## Применение переопределений
 
-To make your instance changes permanent, right-click and select `Apply to Prefab`. This updates the original prefab with your changes, affecting all other instances.
+Чтобы сделать изменения экземпляра постоянными, щёлкните правой кнопкой и выберите `Apply to Prefab`. Это обновит исходный префаб вашими изменениями, затронув все остальные экземпляры.
 
-# Nested Prefabs
+# Вложенные префабы
 
-When working with prefabs that contain other prefabs (nested prefabs), overrides work hierarchically. Changes to nested prefab instances are stored on the outermost prefab instance.
+При работе с префабами, содержащими другие префабы (вложенные префабы), переопределения работают иерархически. Изменения вложенных экземпляров префабов сохраняются на самом внешнем экземпляре префаба.
 
 ![](./images/nested-prefabs.png)
 
-This ensures that all override data is centralized and properly managed even in complex prefab hierarchies.
+Это гарантирует, что все данные переопределений централизованы и правильно управляются даже в сложных иерархиях префабов.

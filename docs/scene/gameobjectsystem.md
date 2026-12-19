@@ -4,16 +4,17 @@ icon: "⚙️"
 created: 2023-12-01
 updated: 2026-02-06
 ---
+<!-- translation-status: complete -->
 
 # GameObjectSystem
 
-A scene can contain systems that need to do work in specific places during the frame. 
+Сцена может содержать системы, которым нужно работать в определённые моменты кадра.
 
-For example, one of these systems is the `SceneAnimationSystem,` which finds all `SkinnedModelRenderer` components and works out all of their animations in parallel. This is faster than doing it in Update() and avoids weird out of order problems. It gives us a single point in the frame where we know for sure that all of the bone positions are up to date.
+Например, одна из таких систем — `SceneAnimationSystem`, которая находит все компоненты `SkinnedModelRenderer` и вычисляет все их анимации параллельно. Это быстрее, чем делать это в Update(), и позволяет избежать странных проблем с порядком. Она даёт нам единую точку в кадре, где мы точно знаем, что все позиции костей актуальны.
 
-# Implementation
+# Реализация
 
-To create your own system, you just define a new class that derives from `GameObjectSystem`.
+Чтобы создать свою систему, просто определите новый класс, наследующий `GameObjectSystem`.
 
 ```csharp
 public class MyGameSystem : GameObjectSystem
@@ -29,18 +30,18 @@ public class MyGameSystem : GameObjectSystem
   
         var allThings = Scene.GetAllComponents<MyThing>();
         
-        // do something to all of the things
+        // сделать что-то со всеми этими вещами
 	}
 }
 ```
 
-When a scene is created, a copy of every defined `GameObjectSystem` is created and added to it, you don't need to do anything else.
+Когда сцена создаётся, копия каждой определённой `GameObjectSystem` создаётся и добавляется в неё; больше ничего делать не нужно.
 
-# Access
+# Доступ
 
-You can access a GameObjectSystem in a number of ways. One way is using `Scene.Get<MyGameSystem>()`
+Вы можете получить доступ к GameObjectSystem несколькими способами. Один из них — использовать `Scene.Get<MyGameSystem>()`
 
-You can also inherit from `GameObjectSystem<T>` which adds a `static T Current` property to your system.
+Вы также можете унаследоваться от `GameObjectSystem<T>`, что добавляет статическое свойство `Current` в вашу систему.
 
 ```csharp
 public class MyGameSystem : GameObjectSystem<MyGameSystem>
@@ -56,26 +57,26 @@ public class MyGameSystem : GameObjectSystem<MyGameSystem>
 }
 ```
 
-Then you can use them like…
+Затем их можно использовать так…
 
 ```csharp
 MyGameSystem.Current.MyMethod();
 ```
 
-# Stages & Order
+# Этапы и порядок
 
-Stages are based around certain events. For example, the PhysicsStep stage is called when ticking the physics, during FixedUpdate.
+Этапы привязаны к определённым событиям. Например, этап `PhysicsStep` вызывается при тике физики во время `FixedUpdate`.
 
-The order defines where to call your method during that event. -1 would call it before, +1 would call it after. You will be defining the systems, so getting them in an order you can live with is your business.
+Порядок определяет, где вызывать ваш метод во время этого события. -1 вызовет его раньше, +1 — позже. Вы сами определяете системы, так что упорядочивать их приемлемым для вас образом — ваше дело.
 
-# Configuration
+# Конфигурация
 
-GameObjectSystems have two methods of configuration. You can either globally configure them, or edit them per scene.
+У GameObjectSystems есть два способа конфигурации. Их можно настроить глобально или редактировать для каждой сцены отдельно.
 
-In Project Settings, hit Systems, and you can configure them there.
+В Project Settings нажмите Systems, и вы сможете настроить их там.
 
 
 :::info
-Any property marked with \[Property\] will be configurable in project settings and saved.
+Любое свойство, помеченное \[Property\], можно настроить в настройках проекта и оно сохраняется.
 
 :::

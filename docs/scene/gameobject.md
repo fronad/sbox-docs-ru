@@ -4,56 +4,57 @@ icon: "📦"
 created: 2023-11-14
 updated: 2026-08-03
 ---
+<!-- translation-status: complete -->
 
 # GameObject
 
-A `GameObject` represents an object in the scene world. It contains a few different elements.
+`GameObject` представляет объект в мире сцены. Он содержит несколько различных элементов.
 
 
-# Name and Id
+# Имя и Id
 
-Every GameObject has a `Name`, which is what you see in the hierarchy, and an `Id` (a `Guid`) that is unique within the scene. The name is for you, the id is what the scene file and the network system use to refer to the object. See [Directory](/scene/scenes/index.md#directory) for looking objects up by id.
+Каждый GameObject имеет `Name`, который вы видите в иерархии, и `Id` (`Guid`), уникальный в пределах сцены. Имя предназначено для вас, а id используется файлом сцены и сетевой системой для ссылок на объект. См. [Directory](/scene/scenes/index.md#directory), чтобы искать объекты по id.
 
 
-# Enabled and Active
+# Enabled и Active
 
-`Enabled` is the checkbox you tick in the inspector. `Active` is whether the object is *actually* running: enabled, in a scene, and with every ancestor enabled too.
+`Enabled` — это флажок, который вы отмечаете в инспекторе. `Active` — работает ли объект *на самом деле*: включён, находится в сцене, и все его предки также включены.
 
 ```csharp
-GameObject.Enabled = false; // disables this object and everything under it
+GameObject.Enabled = false; // отключает этот объект и всё под ним
 
 if ( GameObject.Active )
 {
-	// we and all our parents are enabled
+	// мы и все наши родители включены
 }
 ```
 
-Disabling a parent makes all of its children inactive without changing their own `Enabled` value, so re-enabling the parent restores them as they were.
+Отключение родителя делает всех его дочерних неактивными без изменения их собственного значения `Enabled`, поэтому повторное включение родителя восстанавливает их в прежнем состоянии.
 
 
 # Transform
 
-Represents where the GameObject is in the scene. Its positioning, its rotation and its scale.
+Представляет положение GameObject в сцене: его позицию, поворот и масштаб.
 
-If it has a parent then its transform is held relative to them, so when their parent moves, so does the child.
+Если у него есть родитель, то его transform хранится относительно родителя, поэтому когда родитель движется, движется и дочерний объект.
 
-Here's how you can interact with them in code
+Вот как можно взаимодействовать с ними в коде
 
 ```csharp
-// Set world position
+// Установить мировую позицию
 GameObject.WorldPosition = new Vector3( 100, 100, 100 );
 
-// Set position relative to parent
+// Установить позицию относительно родителя
 GameObject.LocalPosition = new Vector3( 100, 100, 100 );
 
-// Set world transform
+// Установить мировой transform
 GameObject.WorldTransform = new Transform( Vector3.Zero, new Angles( 90, 90, 180 ), 2.0f )
 ```
 
 
-# Tags
+# Теги
 
-The GameObject's tags are used for multiple things. They're used to group physics objects to decide what should collide with each other. They can be used by cameras to decide which objects should and shouldn't render. And they can be used by programmers to do whatever they want.
+Теги GameObject используются для нескольких вещей. Они используются для группировки физических объектов, чтобы решать, какие из них должны сталкиваться друг с другом. Они могут использоваться камерами, чтобы решать, какие объекты должны и не должны рендериться. А также программисты могут использовать их как угодно.
 
 ```csharp
 if ( GameObject.Tags.Has( "enemy" ) )
@@ -66,60 +67,60 @@ GameObject.Tags.Set( "enemy", isEnemy );
 GameObject.Tags.Remove( "enemy" );
 ```
 
-Tags are inherited. If a parent has the tag, then so does the child. The only way to remove the tag from the child is to remove it from the parent.
+Теги наследуются. Если у родителя есть тег, то он есть и у ребёнка. Единственный способ убрать тег у ребёнка — убрать его у родителя.
 
 
-# Hierarchy
+# Иерархия
 
-GameObject children are available via `GameObject.Children`. This is just a list of GameObjects.
+Дочерние GameObject доступны через `GameObject.Children`. Это просто список GameObjects.
 
-To reparent an object, use `SetParent`. It keeps the object's world position by default, so it doesn't visually jump when you move it in the hierarchy.
+Чтобы изменить родителя объекта, используйте `SetParent`. По умолчанию он сохраняет мировую позицию объекта, поэтому объект не прыгает визуально, когда вы перемещаете его в иерархии.
 
 ```csharp
-// Keeps its world position
+// Сохраняет мировую позицию
 child.SetParent( newParent );
 
-// Keeps its local position instead, so it snaps to be relative to the new parent
+// Вместо этого сохраняет локальную позицию, так что объект привязывается относительно нового родителя
 child.SetParent( newParent, false );
 ```
 
-There's also `Parent`, `Root`, `IsRoot`, and `IsAncestor` / `IsDescendant` for walking and testing the hierarchy.
+Также есть `Parent`, `Root`, `IsRoot` и `IsAncestor` / `IsDescendant` для обхода и проверки иерархии.
 
 
-# Creating and Cloning
+# Создание и клонирование
 
 ```csharp
-// A new empty object in the current scene
+// Новый пустой объект в текущей сцене
 var go = new GameObject();
 
-// Copy an existing object, optionally somewhere else
+// Копировать существующий объект, при желании в другом месте
 var copy = go.Clone();
 var copyAt = go.Clone( new Vector3( 0, 0, 100 ) );
 var copyFull = go.Clone( WorldPosition, WorldRotation );
 ```
 
-This is also how you spawn [Prefabs](/scene/prefabs/index.md) at runtime.
+Именно так вы также создаёте [префабы](/scene/prefabs/index.md) во время выполнения.
 
 
-# Destroying
+# Удаление
 
-`Destroy()` marks the object for deletion, and it's actually removed at the start of the next frame. This means it still exists for the rest of the current frame, so use [IsValid](/code/code-basics/is-valid.md) rather than a null check on anything that might have been destroyed.
+`Destroy()` помечает объект на удаление, и фактически он удаляется в начале следующего кадра. Это значит, что он всё ещё существует до конца текущего кадра, поэтому используйте [IsValid](/code/code-basics/is-valid.md), а не проверку на null для всего, что могло быть уничтожено.
 
 ```csharp
 GameObject.Destroy();
 
-// True as soon as Destroy() has been called, before it's actually gone
+// Возвращает true сразу после вызова Destroy(), ещё до фактического удаления
 if ( GameObject.IsDestroyed ) return;
 ```
 
-There's also `DestroyImmediate()`, which removes it right now. Avoid it unless you know nothing else is mid-way through using the object.
+Также есть `DestroyImmediate()`, который удаляет его прямо сейчас. Избегайте его, если вы не уверены, что ничто другое не использует объект в этот момент.
 
 
-# Components
+# Компоненты
 
-GameObjects implement functionality using [Components](/scene/components/index.md).
+GameObjects реализуют функциональность с помощью [компонентов](/scene/components/index.md).
 
 
-# Networking
+# Сетевое взаимодействие
 
-`NetworkMode` decides whether and how the object is sent to other players, and `Network` is where ownership and refreshing live. See [Networked Objects](/networking/networked-objects.md) and [Ownership](/networking/ownership.md).
+`NetworkMode` решает, отправляется ли объект другим игрокам и каким образом, а `Network` — где находятся владение и обновление. См. [Сетевые объекты](/networking/networked-objects.md) и [Владение](/networking/ownership.md).

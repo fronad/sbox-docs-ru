@@ -1,19 +1,20 @@
 ---
-title: "Execution Order"
+title: "Порядок выполнения"
 icon: "🔃"
 created: 2024-04-29
 updated: 2025-08-15
 ---
+<!-- translation-status: complete -->
 
-# Execution Order
+# Порядок выполнения
 
 :::warning
-You should not rely on the order in which the same callback methods get invoked for different GameObjects, it is not predictable. If you need more control, you should use a [GameObjectSystem](/scene/gameobjectsystem.md).
+Не следует полагаться на порядок вызова одних и тех же методов-обработчиков для разных GameObjects — он непредсказуем. Если вам нужно больше контроля, используйте [GameObjectSystem](/scene/gameobjectsystem.md).
 
 :::
 
-# Flowchart
+# Блок-схема
 
-The flow chart shows the order of execution for a Scene, component methods are executed at the same time for all components. There are some internal methods added to make context clearer.
+На блок-схеме показан порядок выполнения для сцены; методы компонентов выполняются одновременно для всех компонентов. Добавлены некоторые внутренние методы, чтобы сделать контекст понятнее.
 
 ![](./images/flowchart.png)

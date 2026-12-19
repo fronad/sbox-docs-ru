@@ -1,16 +1,17 @@
 ---
-title: "Scene Metadata"
+title: "Метаданные сцены"
 icon: "📋"
 created: 2024-11-08
 updated: 2024-11-08
 ---
+<!-- translation-status: complete -->
 
-# Scene Metadata
+# Метаданные сцены
 
-You can implement the `ISceneMetadata` interface in any Component that has data you'd like saved to Metadata. Metadata is data that can be accessed without needing to load a Scene or clone a Prefab
-(accessed via either the `SceneFile` or `PrefabFile`)
+Вы можете реализовать интерфейс `ISceneMetadata` в любом компоненте, данные которого хотите сохранить в метаданные. Метаданные — это данные, доступные без загрузки сцены или клонирования префаба
+(доступ через `SceneFile` или `PrefabFile`)
 
-## Component Example
+## Пример компонента
 
 ```csharp
 public class MySceneInfo : Component, ISceneMetadata
@@ -22,7 +23,7 @@ public class MySceneInfo : Component, ISceneMetadata
 
 	public Dictionary<string, string> GetMetadata()
 	{
-        // Any data that can be serialized to a string can be stored here
+        // Здесь можно хранить любые данные, сериализуемые в строку
 		return new Dictionary<string, string>
         {
           { "Title", Title },
@@ -34,13 +35,13 @@ public class MySceneInfo : Component, ISceneMetadata
 }
 ```
 
-This Component has `Title`, `Group`, and `Description` properties which are included in the returned Dictionary.
+Этот компонент имеет свойства `Title`, `Group` и `Description`, которые включаются в возвращаемый словарь.
 
-If you now save the Scene or Prefab containing this Component, it will serialize this information to the file.
+Если теперь сохранить сцену или префаб, содержащие этот компонент, эта информация будет сериализована в файл.
 
-## Reading Scene Metadata
+## Чтение метаданных сцены
 
-Now we can call `GetMetadata(key, fallback)` on any SceneFile, so let's create a simple UI that lists out all our Scenes by Title and Group, showing the Description on hover:
+Теперь мы можем вызывать `GetMetadata(key, fallback)` на любом SceneFile, так что давайте создадим простой UI, который перечисляет все наши сцены по Title и Group, показывая Description при наведении:
 
 ```markup
 @foreach( var group in ResourceLibrary.GetAll<SceneFile>().GroupBy( x => x.GetMetadata( "Group", "None" ) ) )
@@ -60,9 +61,9 @@ Now we can call `GetMetadata(key, fallback)` on any SceneFile, so let's create a
 
 ![](./images/this-is-done-identically-to-scenefiles-if-we-had-an-enemyi.png)
 
-## Reading Prefab Metadata
+## Чтение метаданных префабов
 
-This is done identically to SceneFiles. If we had an "EnemyInfo" `ISceneMetadata` Component with `Difficulty` and `SpawnWeight` values, we could also spawn any PrefabFile in the current difficulty based on its weight (higher weight has a higher chance of spawning)
+Это делается так же, как для SceneFile. Если бы у нас был компонент `ISceneMetadata` «EnemyInfo» со значениями `Difficulty` и `SpawnWeight`, мы также могли бы заспавнить любой PrefabFile для текущей сложности в зависимости от его веса (больший вес — больше шанс спавна)
 
 ```csharp
 void SpawnEnemy( Vector3 position, int difficulty )

@@ -4,32 +4,33 @@ icon: "🎥"
 created: 2026-07-04
 updated: 2026-07-04
 ---
+<!-- translation-status: complete -->
 
 # Camera Effects
 
-Shake, punch and tilt on any `CameraComponent`. Effects stack, run out on their own, and don't touch the player's aim, they only move what's rendered.
+Тряска, толчок и наклон любого `CameraComponent`. Эффекты складываются, завершаются сами и не затрагивают прицел игрока — они двигают только то, что рендерится.
 
 ```csharp
-// rumble the screen for a second
+// трясти экран одну секунду
 Scene.Camera.AddShake( amplitude: 5f, frequency: 40f, duration: 1f );
 
-// kick the view up and let it bounce back, like recoil
+// толкнуть вид вверх и дать ему вернуться, как отдача
 Scene.Camera.AddPunch( new Angles( -2f, 0, 0 ) );
 ```
 
-`AddShake` is a sustained rumble, a duration of zero shakes until you call `Stop()` on the returned effect. `AddPunch` is a single kick that springs back, either along a direction or in view angles, with an optional FOV punch for impact. `AddTilt` eases the camera to a lean and back, good for damage indication or peeking.
+`AddShake` — это продолжительная тряска: нулевая длительность трясёт, пока вы не вызовете `Stop()` у возвращённого эффекта. `AddPunch` — одиночный толчок, который пружинит обратно, либо вдоль направления, либо по углам обзора, с необязательным толчком FOV для удара. `AddTilt` плавно наклоняет камеру и возвращает обратно; подходит для индикации урона или подглядывания.
 
-These are local. Call them on whichever client should feel them, from a damage callback for example.
+Они локальные. Вызывайте их на том клиенте, который должен их ощутить, например из обработчика урона.
 
 ## EnvShake
 
-`EnvShake` is the map component version, for earthquakes and explosions. Place it in a scene or Hammer map and it shakes every player within `Radius`, falling off toward the edge, or everywhere with `GlobalShake`. It can also kick nearby physics objects with `ShakePhysics`, and `Rumble` game controllers.
+`EnvShake` — версия компонента для карт, для землетрясений и взрывов. Разместите его в сцене или карте Hammer, и он трясёт каждого игрока в пределах `Radius`, ослабевая к краю, или везде с `GlobalShake`. Он также может толкать близлежащие физические объекты через `ShakePhysics` и трясти геймпады с `Rumble`.
 
-`StartShake()` and `StopShake()` control it, and they broadcast so every player gets the shake.
+`StartShake()` и `StopShake()` управляют им, и они транслируются, так что тряску получает каждый игрок.
 
-## Custom effects
+## Пользовательские эффекты
 
-For a custom effect, implement `ICameraModifier` on a component and reshape the view in `ModifyCamera`. It runs once per camera per frame while the component is enabled, and `CameraOrder` decides who goes first. This is the same hook the player controller, vehicles and weapons use to drive the camera.
+Для пользовательского эффекта реализуйте `ICameraModifier` на компоненте и измените вид в `ModifyCamera`. Он выполняется один раз на камеру за кадр, пока компонент включён, а `CameraOrder` решает, кто идёт первым. Это тот же хук, который используют контроллер игрока, транспорт и оружие для управления камерой.
 
 ```csharp
 public class DrunkCamera : Component, ICameraModifier
@@ -44,4 +45,4 @@ public class DrunkCamera : Component, ICameraModifier
 }
 ```
 
-The view has the position, rotation, field of view and clip planes. Change whatever you like, the next modifier gets your result.
+Вид содержит позицию, поворот, поле зрения и плоскости отсечения. Меняйте что угодно — следующий модификатор получит ваш результат.

@@ -1,25 +1,26 @@
 ---
-title: "Scenes"
+title: "Сцены"
 icon: "🌍"
 created: 2023-10-26
 updated: 2026-12-09
 ---
+<!-- translation-status: complete -->
 
-# Scenes
+# Сцены
 
-A scene is a collection of [GameObjects](/scene/gameobject.md).
+Сцена — это набор [GameObjects](/scene/gameobject.md).
 
-# Getting the Current Scene
+# Получение текущей сцены
 
-To get the current scene you can use the `Scene` accessor on any GameObject, Component, or Panel. You can also access it via the static `Game.ActiveScene`.
+Чтобы получить текущую сцену, используйте свойство `Scene` у любого GameObject, Component или Panel. Также можно обратиться через статическое `Game.ActiveScene`.
 
-To load or change scene, see [Loading Maps](/scene/scenes/loading.md).
+Чтобы загрузить или сменить сцену, см. [Загрузка карт](/scene/scenes/loading.md).
 
 # Directory
 
-All scenes have a GameObject Directory. This holds all the GameObjects in the scene indexed by guid, and enforces that every object's guid is unique.
+Все сцены имеют директорию GameObjects. Она хранит все GameObjects сцены с индексацией по guid и гарантирует уникальность guid каждого объекта.
 
-This also allows fast object lookups if you know the guid of the object.
+Это также позволяет быстро искать объекты, если вы знаете guid объекта.
 
 ```csharp
 var obj = Scene.Directory.FindByGuid( guid );
@@ -27,15 +28,15 @@ var obj = Scene.Directory.FindByGuid( guid );
 
 # GetAll / Get
 
-The scene also holds a fast lookup index of every component. This allows you to quickly get every component of a certain type without having to keep your own lists, or iterate the entire scene.
+Сцена также хранит быстрый индекс для поиска всех компонентов. Он позволяет быстро получить все компоненты определённого типа без необходимости вести собственные списки или перебирать всю сцену.
 
 ```csharp
-// Tint all models a random colour
+// Покрасить все модели в случайный цвет
 foreach ( var model in Scene.GetAll<ModelRenderer>() )
 {
 	model.Tint = Color.Random;
 }
 
-// Grab your singleton
+// Получить ваш синглтон
 var game = Scene.Get<GameManager>();
 ```

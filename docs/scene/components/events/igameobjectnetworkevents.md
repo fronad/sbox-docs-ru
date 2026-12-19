@@ -4,27 +4,28 @@ icon: "🚪"
 created: 2024-10-01
 updated: 2024-10-01
 ---
+<!-- translation-status: complete -->
 
 # IGameObjectNetworkEvents
 
-Allows a GameObject's Components to listen to changes in ownership state. 
+Позволяет компонентам GameObject прослушивать изменения состояния владения.
 
 
 ```csharp
 public interface IGameObjectNetworkEvents : ISceneEvent<IGameObjectNetworkEvents>
 {
 	/// <summary>
-	/// Called when the owner of a network GameObject is changed
+	/// Вызывается при смене владельца сетевого GameObject
 	/// </summary>
 	void NetworkOwnerChanged( Connection newOwner, Connection previousOwner ) { }
 
 	/// <summary>
-	/// We have become the controller of this object, we are no longer a proxy
+	/// Мы стали контроллером этого объекта, мы больше не прокси
 	/// </summary>
 	void StartControl() { }
 
 	/// <summary>
-	/// This object has become a proxy, controlled by someone else
+	/// Этот объект стал прокси, управляемым кем-то другим
 	/// </summary>
 	void StopControl() { }
 }
@@ -33,6 +34,6 @@ public interface IGameObjectNetworkEvents : ISceneEvent<IGameObjectNetworkEvents
 
 
 :::success
-This event is only targeted at a single GameObject - the one that is changing.
+Это событие адресовано только одному GameObject — тому, который изменяется.
 
 :::

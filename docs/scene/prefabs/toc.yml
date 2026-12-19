@@ -1,5 +1,5 @@
 items:
-- name: Instance Overrides
+- name: Переопределения экземпляра
   href: instance-overrides.md
-- name: Prefab Templates
+- name: Шаблоны префабов
   href: prefab-templates.md

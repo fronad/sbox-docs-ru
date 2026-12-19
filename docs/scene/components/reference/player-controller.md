@@ -4,107 +4,108 @@ icon: "🏃‍♀️"
 created: 2024-10-30
 updated: 2026-10-23
 ---
+<!-- translation-status: complete -->
 
 # Player Controller
 
-The PlayerController component is a first and third person player controller. 
+Компонент PlayerController — это контроллер игрока от первого и третьего лица.
 
-It is made to be simple and easy to use. You should be able to add it to a scene and be running around within seconds - with no programming.
+Он создан простым и удобным в использовании. Вы должны иметь возможность добавить его в сцену и уже через несколько секунд бегать по ней — без программирования.
 
-## Physics Based
+## На физической основе
 
-In its core it's a special RigidBody. It exists in the physics system.  It has all the same properties as a regular RigidBody - like velocity and mass, except we do some extras to make it more controllable.
+В своей основе это специальный RigidBody. Он существует в физической системе. У него те же свойства, что и у обычного RigidBody — например, скорость и масса, — но мы делаем некоторые дополнительные вещи, чтобы он был более управляемым.
 
-## Input
+## Ввод
 
-It has input built in. The owner of the GameObject can control it using the mouse, keyboard or game controller. 
+У него встроенный ввод. Владелец GameObject может управлять им с помощью мыши, клавиатуры или геймпада.
 
-If you're not using the built in Input Controller, then you can control it in a `OnFixedUpdate` by changing its `EyeAngles` and `WishVelocity`.
+Если вы не используете встроенный Input Controller, то можете управлять им в `OnFixedUpdate`, изменяя его `EyeAngles` и `WishVelocity`.
 
 
 :::info
-The input feature is optional. Right click on the input tab to disable it.
+Функция ввода необязательна. Щёлкните правой кнопкой по вкладке input, чтобы отключить её.
 
 :::
 
-## Camera
+## Камера
 
-It has a camera controller built in. This is a third person and first person camera, which can be toggled by configuring a button to toggle it.
-
-
-:::info
-The camera feature is optional. Right click on the camera tab to disable it.
-
-:::
-
-
-## Animator
-
-It has a built-in animator. This will animate models with an AnimGraph compatible with the Human character's animation parameters. The **Create Body Renderer** button uses the default Human model, `models/citizen_human/human.vmdl`.
+У него встроенный контроллер камеры. Это камера от третьего и первого лица, которую можно переключать, настроив кнопку переключения.
 
 
 :::info
-The animator feature is optional. Right click on the animator tab to disable it.
+Функция камеры необязательна. Щёлкните правой кнопкой по вкладке camera, чтобы отключить её.
 
 :::
 
 
-## Events
+## Аниматор
 
- When using the built in components the PlayerController outputs events to its GameObject. You can listen to these by implementing `PlayerController.IEvents` on a sibling Component. These will allow you to alter the eye angle input, adjust the camera after it's been set up and react to events such as landing.
+У него встроенный аниматор. Он анимирует модели с AnimGraph, совместимым с параметрами анимации персонажа Human. Кнопка **Create Body Renderer** использует модель Human по умолчанию, `models/citizen_human/human.vmdl`.
+
+
+:::info
+Функция аниматора необязательна. Щёлкните правой кнопкой по вкладке animator, чтобы отключить её.
+
+:::
+
+
+## События
+
+При использовании встроенных компонентов PlayerController отправляет события своему GameObject. Вы можете слушать их, реализовав `PlayerController.IEvents` на соседнем Component. Они позволят изменять ввод угла обзора, настраивать камеру после её создания и реагировать на события вроде приземления.
 
 
 ```csharp
 	/// <summary>
-	/// Events from the PlayerController
+	/// События от PlayerController
 	/// </summary>
 	public interface IEvents : ISceneEvent<IEvents>
 	{
 		/// <summary>
-		/// Our eye angles are changing. Allows you to change the sensitivity, or stomp all together.
+		/// Наши углы обзора меняются. Позволяет изменить чувствительность или полностью остановить их.
 		/// </summary>
 		void OnEyeAngles( ref Angles angles ) { }
 
 		/// <summary>
-		/// Called after we've set the camera up
+		/// Вызывается после того, как мы настроили камеру
 		/// </summary>
 		[Obsolete( "Implement ICameraModifier instead - it runs in the camera's ordered modifier chain, after the player's view (order 0)." )]
 		void PostCameraSetup( CameraComponent cam ) { }
 
 		/// <summary>
-		/// The player has just jumped
+		/// Игрок только что прыгнул
 		/// </summary>
 		void OnJumped() { }
 
 		/// <summary>
-		/// The player has landed on the ground, after falling this distance.
+		/// Игрок приземлился на землю после падения на эту дистанцию.
 		/// </summary>
 		void OnLanded( float distance, Vector3 impactVelocity ) { }
 
 		/// <summary>
-		/// Used by the Using system to find components we can interact with.
-		/// By default we can only interact with IPressable components.
-		/// Return a component if we can use it, or else return null.
+		/// Используется системой Using для поиска компонентов, с которыми можно взаимодействовать.
+		/// По умолчанию мы можем взаимодействовать только с компонентами IPressable.
+		/// Верните компонент, если мы можем его использовать, иначе верните null.
 		/// </summary>
 		Component GetUsableComponent( GameObject go ) { return default; }
 
 		/// <summary>
-		/// We have started using something (use was pressed)
+		/// Мы начали что-то использовать (нажата кнопка использования)
 		/// </summary>
 		void StartPressing( Component target ) { }
 
 		/// <summary>
-		/// We have stopped using something
+		/// Мы перестали что-то использовать
 		/// </summary>
 		void StopPressing( Component target ) { }
 
 		/// <summary>
-		/// We pressed USE but it did nothing
+		/// Мы нажали USE, но это ничего не дало
 		/// </summary>
 		void FailPressing() { }
 
 		/// <summary>
-		/// We have a chance to do something before input is processed
+		/// У нас есть шанс что-то сделать перед обработкой ввода
 		/// </summary>
 		void PreInput() { }
 

@@ -1,30 +1,31 @@
 ---
-title: "Scene"
+title: "Сцена"
 icon: "🪑"
 created: 2023-11-14
 updated: 2026-12-15
 ---
+<!-- translation-status: complete -->
 
-# Scene
+# Сцена
 
-A scene describes a game world. Place GameObjects in it and add components to give them behaviour. The editor saves the hierarchy and component settings as JSON in a `.scene` file.
+Сцена описывает игровой мир. Разместите в ней GameObjects и добавьте компоненты, чтобы придать им поведение. Редактор сохраняет иерархию и настройки компонентов как JSON в файле `.scene`.
 
-## [Scenes](/scene/scenes/index.md)
+## [Сцены](/scene/scenes/index.md)
 
-Find the current scene, look up objects by ID and switch levels at runtime.
+Найдите текущую сцену, ищите объекты по ID и переключайте уровни во время выполнения.
 
 ## [GameObjects](/scene/gameobject.md)
 
-A scene contains GameObjects: world objects with a position, rotation, and scale. They can be arranged in a hierarchy so children move relative to their parents.
+Сцена содержит GameObjects: мировые объекты с позицией, поворотом и масштабом. Их можно выстроить в иерархию, чтобы дочерние объекты двигались относительно родителей.
 
-## [Components](/scene/components/index.md)
+## [Компоненты](/scene/components/index.md)
 
-Add built-in components such as `ModelRenderer` and `BoxCollider`, or write your own in C#.
+Добавляйте встроенные компоненты, такие как `ModelRenderer` и `BoxCollider`, или пишите свои на C#.
 
 ## [GameObjectSystem](/scene/gameobjectsystem.md)
 
-Systems that operate on GameObjects across an entire scene, useful for game managers and global logic.
+Системы, работающие с GameObjects по всей сцене; полезны для игровых менеджеров и глобальной логики.
 
-## [Prefabs](/scene/prefabs/index.md)
+## [Префабы](/scene/prefabs/index.md)
 
-Reusable GameObject templates that can be instantiated at runtime or placed in scenes. Supports instance overrides and nested prefabs.
+Многоразовые шаблоны GameObject, которые можно создавать во время выполнения или размещать в сценах. Поддерживают переопределения экземпляров и вложенные префабы.

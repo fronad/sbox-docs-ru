@@ -1,26 +1,27 @@
 ---
-title: "Reference"
+title: "Справочник"
 icon: "extension"
 created: 2024-10-30
 updated: 2026-08-03
 ---
+<!-- translation-status: complete -->
 
-# Reference
+# Справочник
 
-Reference documentation for some of the built-in components.
+Справочная документация по некоторым встроенным компонентам.
 
 ## [Player Controller](/scene/components/reference/player-controller.md)
 
-A first and third person player controller that works with no code.
+Контроллер игрока от первого и третьего лица, работающий без кода.
 
 ## [Camera Effects](/scene/components/reference/camera-effects.md)
 
-Shake, punch and tilt on a camera, plus `EnvShake` and custom camera modifiers.
+Тряска, толчок и наклон камеры, а также `EnvShake` и пользовательские модификаторы камеры.
 
 ## [Hammer Mesh](/scene/components/reference/hammer-mesh.md)
 
-The component created for meshes tied to a GameObject in Hammer.
+Компонент, создаваемый для мешей, привязанных к GameObject в Hammer.
 
 ## [TemporaryEffect](/scene/components/reference/temporaryeffect.md)
 
-Deletes its GameObject once its particles and sounds have finished.
+Удаляет свой GameObject после завершения его частиц и звуков.

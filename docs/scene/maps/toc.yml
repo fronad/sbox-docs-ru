@@ -1,5 +1,5 @@
 items:
-- name: Map Entities
+- name: Сущности карты
   href: map-entities.md
-- name: Networking
+- name: Сетевое взаимодействие
   href: networking.md

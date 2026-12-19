@@ -1,18 +1,19 @@
 ---
-title: "Networking"
+title: "Сетевое взаимодействие"
 icon: "🌐"
 created: 2026-04-11
 updated: 2026-04-11
 ---
+<!-- translation-status: complete -->
 
-# Networking
+# Сетевое взаимодействие
 
-Maps and networking work together automatically. Most of the map's content does not need to be networked because it is loaded identically on every client from the same map file.
+Карты и сетевое взаимодействие работают вместе автоматически. Большая часть содержимого карты не требует передачи по сети, потому что она одинаково загружается на каждом клиенте из одного и того же файла карты.
 
 
-# What Is Networked
+# Что передаётся по сети
 
-Physics props (`prop_physics`) are the main exception. When the map loads, each physics prop is spawned as a fully networked object.
+Физические пропы (`prop_physics`) — главное исключение. При загрузке карты каждый физический проп спавнится как полностью сетевой объект.
 
 ```
 prop.GameObject.Network.SetOrphanedMode( NetworkOrphaned.ClearOwner );
@@ -20,33 +21,33 @@ prop.GameObject.Network.SetOwnerTransfer( OwnerTransfer.Takeover );
 prop.GameObject.NetworkSpawn();
 ```
 
-This means any client can interact with physics props - pushing, shooting, or destroying them - and the changes replicate to everyone.
+Это означает, что любой клиент может взаимодействовать с физическими пропами — толкать, стрелять по ним или уничтожать их — и изменения реплицируются всем.
 
 
-# What Is Not Networked
+# Что не передаётся по сети
 
-Everything else in the map is loaded locally and does not go through the network system:
+Всё остальное в карте загружается локально и не проходит через сетевую систему:
 
-- World geometry and collision
-- Lights and light probes
-- Fog volumes
-- Skyboxes
-- Soundscapes
-- Static props and `func_brush` entities
-- Cubemap probes
+- Геометрия мира и столкновения
+- Свет и световые пробы
+- Объёмные туманы
+- Скайбоксы
+- Саундскейпы
+- Статические пропы и сущности `func_brush`
+- Кубические пробы (cubemap probes)
 
-These are all deterministic - they produce the same result on every client because they come from the same map file.
-
-
-# Client Joining
-
-When a client joins a game, the `MapInstance` is part of the scene snapshot. The map loads on the client and all its entities are created locally.
-
-The `MapInstance` is careful not to duplicate objects that already exist from the network. If a child GameObject was already received via the network snapshot, the map loader will skip creating it again. This prevents doubled props or conflicting state.
+Всё это детерминировано — они дают одинаковый результат на каждом клиенте, потому что берутся из одного и того же файла карты.
 
 
-# Scene Map GameObjects
+# Присоединение клиента
 
-Maps can also contain [GameObjects](/scene/gameobject.md) embedded in a scene file (`world.scene`). These are deserialized and added as children of the `MapInstance`. Any of these GameObjects that have `NetworkMode.Object` set will be network spawned automatically by the host.
+Когда клиент присоединяется к игре, `MapInstance` является частью снимка сцены. Карта загружается на клиенте, и все её сущности создаются локально.
 
-On the client side, GameObjects that arrive via the network are not re-created from the map file - the networked version takes precedence.
+`MapInstance` старается не дублировать объекты, которые уже существуют из сети. Если дочерний GameObject уже был получен через сетевой снимок, загрузчик карты пропустит его повторное создание. Это предотвращает дублирование пропов или конфликтующее состояние.
+
+
+# GameObjects карты в сцене
+
+Карты также могут содержать [GameObjects](/scene/gameobject.md), встроенные в файл сцены (`world.scene`). Они десериализуются и добавляются как дочерние объекты `MapInstance`. Любой из этих GameObjects с `NetworkMode.Object` будет автоматически заспавнен по сети хостом.
+
+На стороне клиента GameObjects, пришедшие по сети, не пересоздаются из файла карты — сетевая версия имеет приоритет.

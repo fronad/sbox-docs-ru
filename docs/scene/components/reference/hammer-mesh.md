@@ -4,33 +4,34 @@ icon: "build"
 created: 2024-11-01
 updated: 2025-04-04
 ---
+<!-- translation-status: complete -->
 
 # Hammer Mesh
 
-The HammerMesh component is added automatically to game objects in Hammer that are tied to a mesh.
+Компонент HammerMesh добавляется автоматически к игровым объектам в Hammer, которые привязаны к мешу.
 
-You can't add these manually, you need to tie a Mesh to a GameObject by clicking the button in Hammer:
+Вы не можете добавить его вручную — нужно привязать Mesh к GameObject, нажав кнопку в Hammer:
 
 ![](./images/hammer-mesh.png)
 
-When maps are compiled the geometry is turned into a model and set on this component to be loaded at runtime. By default this component procedurally creates a ModelRenderer and a ModelCollider component using the generated model.
+При компиляции карт геометрия превращается в модель и устанавливается в этот компонент для загрузки во время выполнения. По умолчанию этот компонент процедурно создаёт компоненты ModelRenderer и ModelCollider, используя сгенерированную модель.
 
 ## Renderer
 
-You can configure standard ModelRenderer properties here.
+Здесь вы можете настроить стандартные свойства ModelRenderer.
 
 
 :::info
-The renderer feature is optional. Right click on the renderer tab to disable it.
+Функция рендерера необязательна. Щёлкните правой кнопкой по вкладке renderer, чтобы отключить её.
 
 :::
 
 ## Collision
 
-You can configure standard ModelCollider properties here.
+Здесь вы можете настроить стандартные свойства ModelCollider.
 
 
 :::info
-The collision feature is optional. Right click on the collision tab to disable it.
+Функция столкновений необязательна. Щёлкните правой кнопкой по вкладке collision, чтобы отключить её.
 
 :::

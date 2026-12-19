@@ -1,13 +1,13 @@
 items:
-- name: Components
+- name: Компоненты
   href: components/
 - name: GameObject
   href: gameobject.md
 - name: GameObjectSystem
   href: gameobjectsystem.md
-- name: Hammer Maps
+- name: Карты Hammer
   href: maps/
-- name: Prefabs
+- name: Префабы
   href: prefabs/
-- name: Scenes
+- name: Сцены
   href: scenes/

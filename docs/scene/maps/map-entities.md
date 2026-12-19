@@ -1,40 +1,41 @@
 ---
-title: "Map Entities"
+title: "Сущности карты"
 icon: "🏗️"
 created: 2026-04-11
 updated: 2026-09-03
 ---
+<!-- translation-status: complete -->
 
-# Map Entities
+# Сущности карты
 
-When a map is loaded, its embedded entities are converted into GameObjects as children of the `MapInstance`'s GameObject. The following entity types are handled automatically:
+При загрузке карты её встроенные сущности преобразуются в GameObjects как дочерние объекты GameObject компонента `MapInstance`. Следующие типы сущностей обрабатываются автоматически:
 
-| Entity Type | What Gets Created |
+| Тип сущности | Что создаётся |
 |---|---|
-| `info_player_start` | `SpawnPoint` component |
-| `prop_dynamic` / `prop_animated` | `Prop` component (static) |
-| `prop_physics` | `Prop` component (networked) |
-| `func_brush` | `ModelRenderer` + optional `ModelCollider` |
+| `info_player_start` | Компонент `SpawnPoint` |
+| `prop_dynamic` / `prop_animated` | Компонент `Prop` (статический) |
+| `prop_physics` | Компонент `Prop` (сетевой) |
+| `func_brush` | `ModelRenderer` + опциональный `ModelCollider` |
 | `env_sky` | 2D Skybox |
 | `skybox_reference` | 3D Skybox (`MapSkybox3D`) |
-| `env_gradient_fog` | `GradientFog` component |
-| `env_cubemap_fog` | `CubemapFog` component |
-| `env_cubemap` / `env_cubemap_box` | `EnvmapProbe` component |
-| `env_volumetric_fog_volume` | `VolumetricFogVolume` component |
-| `env_volumetric_fog_controller` | `VolumetricFogController` component |
-| `env_combined_light_probe_volume` | `EnvmapProbe` component + `MapObjectComponent` |
-| `snd_soundscape` | `SoundscapeTrigger` (sphere) |
-| `snd_soundscape_box` | `SoundscapeTrigger` (box) |
-| `light_environment` / `light_directional` | `DirectionalLight` component |
-| `light_spot` | `SpotLight` component |
-| `light_omni` | `PointLight` component |
+| `env_gradient_fog` | Компонент `GradientFog` |
+| `env_cubemap_fog` | Компонент `CubemapFog` |
+| `env_cubemap` / `env_cubemap_box` | Компонент `EnvmapProbe` |
+| `env_volumetric_fog_volume` | Компонент `VolumetricFogVolume` |
+| `env_volumetric_fog_controller` | Компонент `VolumetricFogController` |
+| `env_combined_light_probe_volume` | Компонент `EnvmapProbe` + `MapObjectComponent` |
+| `snd_soundscape` | `SoundscapeTrigger` (сфера) |
+| `snd_soundscape_box` | `SoundscapeTrigger` (коробка) |
+| `light_environment` / `light_directional` | Компонент `DirectionalLight` |
+| `light_spot` | Компонент `SpotLight` |
+| `light_omni` | Компонент `PointLight` |
 
-Any entity type not listed above (including rect, capsule and ortho lights) will get a `MapObjectComponent` that manages its scene objects directly.
+Любой тип сущности, не указанный выше (включая rect-, capsule- и ortho-свет), получит `MapObjectComponent`, который напрямую управляет его объектами сцены.
 
 
-# Custom Entity Handling
+# Пользовательская обработка сущностей
 
-You can create your own `MapInstance` subclass and override `OnCreateObject` to handle custom entity types or modify how built-in types are created. This method is called for every entity, after the built-in handling above has run.
+Вы можете создать свой подкласс `MapInstance` и переопределить `OnCreateObject`, чтобы обрабатывать пользовательские типы сущностей или изменить способ создания встроенных типов. Этот метод вызывается для каждой сущности после выполнения встроенной обработки выше.
 
 ```csharp
 public class MyMapInstance : MapInstance
@@ -54,33 +55,33 @@ public class MyMapInstance : MapInstance
 
 # ObjectEntry
 
-The `ObjectEntry` struct gives you access to all the entity's key-value data from Hammer.
+Структура `ObjectEntry` даёт доступ ко всем данным «ключ-значение» сущности из Hammer.
 
 ```csharp
-kv.TypeName      // Entity class name, e.g. "prop_physics"
-kv.TargetName    // The entity's target name
-kv.ParentName    // The entity's parent name
-kv.Position      // World position
-kv.Angles        // Rotation angles
-kv.Transform     // Full transform (position, rotation, scale)
-kv.Tags          // Tags set in Hammer
+kv.TypeName      // Имя класса сущности, например "prop_physics"
+kv.TargetName    // Target name сущности
+kv.ParentName    // Имя родителя сущности
+kv.Position      // Мировая позиция
+kv.Angles        // Углы поворота
+kv.Transform     // Полный transform (позиция, поворот, масштаб)
+kv.Tags          // Теги, заданные в Hammer
 ```
 
-You can read typed values, strings, and resource references from the entity's key-value pairs.
+Вы можете читать типизированные значения, строки и ссылки на ресурсы из пар ключ-значение сущности.
 
 ```csharp
-// Get a typed value with a default fallback
+// Получить типизированное значение со значением по умолчанию
 float health = kv.GetValue<float>( "health", 100 );
 Color color = kv.GetValue<Color>( "rendercolor", Color.White );
 
-// Get a string value
+// Получить строковое значение
 string message = kv.GetString( "message" );
 
-// Get a resource reference
+// Получить ссылку на ресурс
 Model model = kv.GetResource<Model>( "model" );
 Material mat = kv.GetResource<Material>( "material" );
 ```
 
-# Entity Parenting
+# Родительские связи сущностей
 
-Map entities that have a `parentname` set in Hammer will be parented to the corresponding entity's GameObject. Entities are sorted during load so that parents are created before their children.
+Сущности карты, у которых в Hammer задан `parentname`, будут привязаны к GameObject соответствующей сущности. При загрузке сущности сортируются так, чтобы родители создавались раньше своих детей.

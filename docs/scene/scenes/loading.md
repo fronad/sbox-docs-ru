@@ -1,109 +1,110 @@
 ---
-title: "Loading"
+title: "Загрузка"
 icon: "⏳"
 created: 2026-04-11
 updated: 2026-12-09
 ---
+<!-- translation-status: complete -->
 
-# Loading Scenes
+# Загрузка сцен
 
-There are a few different ways to load scenes. This is the same whether you're changing between scenes within your project, or if your game supports custom maps - these are usually just scenes.
+Есть несколько способов загрузить сцены. Это одинаково как для смены сцен внутри вашего проекта, так и для случая, когда ваша игра поддерживает пользовательские карты — обычно это просто сцены.
 
 :::info
-"Map" can also mean Valve's Hammer maps (a `.vmap` compiled to `.vpk`). These are loaded into s&box scenes through a `MapInstance` component - see [Legacy Maps](#legacy-maps).
+«Map» также может означать карты Hammer от Valve (`.vmap`, скомпилированный в `.vpk`). Они загружаются в сцены s&box через компонент `MapInstance` — см. [Legacy Maps](#legacy-maps).
 :::
 
-A load takes a **target**, which can be any of:
+Загрузка принимает **цель** (target), которая может быть любой из:
 
-| Target | Example |
+| Цель | Пример |
 |--------|---------|
-| A scene | `"scenes/minimal.scene"` |
-| A legacy map | `"maps/world.vpk"` (or `.vmap`) |
-| A mounted scene | `"mount://gmod/maps/gm_construct.bsp.scene"` |
-| A Workshop map | `"workshop://3848843448"` |
+| Сцена | `"scenes/minimal.scene"` |
+| Устаревшая карта | `"maps/world.vpk"` (или `.vmap`) |
+| Смонтированная сцена | `"mount://gmod/maps/gm_construct.bsp.scene"` |
+| Карта Workshop | `"workshop://3848843448"` |
 
 :::warning
-The old way of working relied on games providing a `MapStartupScene`, which was expected to interpret `LaunchArguments.Map`, such as with a `MapInstance` configured to `UseMapFromLaunch`. This will be removed in the future.
+Старый способ работы полагался на то, что игры предоставляют `MapStartupScene`, который должен был интерпретировать `LaunchArguments.Map`, например с помощью `MapInstance`, настроенного на `UseMapFromLaunch`. В будущем это будет удалено.
 
-Going forward, the engine loads all scene and map types directly into the scene in the same way. Games should use a [System Scene](/scene/scenes/system-scenes.md) (a scene additively loaded into every scene) for level-agnostic gameplay logic.
+В дальнейшем движок загружает все типы сцен и карт напрямую в сцену одинаковым образом. Играм следует использовать [Системную сцену](/scene/scenes/system-scenes.md) (сцену, аддитивно загружаемую в каждую сцену) для логики геймплея, не зависящей от уровня.
 :::
 
 
-# Changing Scene in Game
+# Смена сцены в игре
 
-`Game.ChangeScene` is the way to change map in a game.
+`Game.ChangeScene` — способ сменить карту в игре.
 
-On the host it loads the map and brings every connected client along with it. Only the host can call it.
+На хосте он загружает карту и ведёт за собой всех подключённых клиентов. Вызывать его может только хост.
 
 ```csharp
-// This is a blocking call, provided for legacy cases.
-// You probably don't want to use this.
+// Это блокирующий вызов, оставленный для устаревших случаев.
+// Скорее всего, вам не стоит его использовать.
 Game.ChangeScene( "scenes/level2.scene" );
 
-// An awaitable version.
-// This covers the whole load, from start to finish, and returns whether it was successful.
+// Версия с await.
+// Она охватывает всю загрузку от начала до конца и возвращает, успешна ли она.
 await Game.ChangeSceneAsync( "workshop://3848843448" );
 ```
 
-Clients start loading the new map straight away, in parallel with the host, including downloading any Workshop content or mounting any required games. If a load fails, on the host or a client, they will be disconnected.
+Клиенты начинают загружать новую карту сразу же, параллельно с хостом, включая загрузку любого контента Workshop или монтирование необходимых игр. Если загрузка не удалась — на хосте или у клиента — их отключат.
 
-This is the same behaviour as changing map by `map {target}` in the console.
+Это то же поведение, что и смена карты командой `map {target}` в консоли.
 
 # Scene.Load
 
-You can directly load into a `Scene` too. These only perform the load locally and don't affect other clients.
+Вы также можете загружать напрямую в `Scene`. Такие загрузки выполняются только локально и не затрагивают других клиентов.
 
 ```csharp
-// A synchronous load. Blocks until the scene is built. Components' OnLoad may still be running.
-// (you probably don't want to use this in player-facing cases)
+// Синхронная загрузка. Блокируется, пока сцена не будет построена. OnLoad компонентов может ещё выполняться.
+// (скорее всего, вам не стоит использовать это в случаях, видимых игроку)
 Scene.Load( "scenes/minimal.scene" );
 
-// Start a load without waiting for it to complete.
-// Use this when you want to smoothly load a different scene, with a nice loading screen throughout.
+// Начать загрузку, не дожидаясь её завершения.
+// Используйте это, когда хотите плавно загрузить другую сцену с красивым экраном загрузки на протяжении всего процесса.
 Scene.BeginLoad( options );
 
-// or use the awaitable version.
-// This covers the whole load, from start to finish, and returns whether it was successful.
+// или используйте версию с await.
+// Она охватывает всю загрузку от начала до конца и возвращает, успешна ли она.
 bool loaded = await Scene.LoadAsync( "maps/world.vpk" );
 ```
 
-Starting a new load takes over from one that's still running.
-The interrupted `LoadAsync` throws `OperationCanceledException`, and `Load` returns false.
+Начало новой загрузки прерывает ещё выполняющуюся.
+Прерванный `LoadAsync` выбрасывает `OperationCanceledException`, а `Load` возвращает false.
 
 # SceneLoadOptions
 
-Use `SceneLoadOptions` for anything beyond a plain target.
+Используйте `SceneLoadOptions` для всего, что помимо простой цели.
 
 ```csharp
 var options = new SceneLoadOptions();
-options.SetScene( "scenes/engine.scene" );  // a path, or "workshop://{id}"
-options.SetScene( 3312345678 );            // or a Workshop ID
-options.SetScene( mySceneFile );           // or a SceneFile
-options.IsAdditive = true;                 // load on top of the current scene
+options.SetScene( "scenes/engine.scene" );  // путь или "workshop://{id}"
+options.SetScene( 3312345678 );            // или ID Workshop
+options.SetScene( mySceneFile );           // или SceneFile
+options.IsAdditive = true;                 // загрузить поверх текущей сцены
 options.ShowLoadingScreen = false;
 
 Scene.Load( options );
 ```
 
-| Property | Description |
+| Свойство | Описание |
 |----------|-------------|
-| `IsAdditive` | Load on top of the current scene instead of replacing it. |
-| `ShowLoadingScreen` | Show the loading screen while loading. Always on for `Game.ChangeScene`. |
-| `DeleteEverything` | Also delete objects marked `DontDelete`. |
-| `Target` | What's being loaded. |
+| `IsAdditive` | Загрузить поверх текущей сцены вместо её замены. |
+| `ShowLoadingScreen` | Показывать экран загрузки во время загрузки. Для `Game.ChangeScene` всегда включено. |
+| `DeleteEverything` | Также удалить объекты, помеченные `DontDelete`. |
+| `Target` | Что загружается. |
 
-The load isn't complete until every component's [OnLoad](/scene/components/component-methods.md#onload-async) task completes, and a component can fail it.
+Загрузка не считается завершённой, пока не завершится задача [OnLoad](/scene/components/component-methods.md#onload-async) каждого компонента; компонент может сделать загрузку неудачной.
 
 # Legacy Maps
 
-A `MapInstance` component loads a legacy map into the scene: geometry, physics and [map entities](/scene/maps/map-entities.md). Loading a `.vpk` target via the above methods creates one for you, but you can also add it to a GameObject yourself and set its map in the inspector, or by package ident or Workshop ID:
+Компонент `MapInstance` загружает устаревшую карту в сцену: геометрию, физику и [сущности карты](/scene/maps/map-entities.md). Загрузка цели `.vpk` через указанные выше методы создаёт его автоматически, но вы также можете добавить его на GameObject сами и задать карту в инспекторе, либо по ident пакета, либо по ID Workshop:
 
 ```csharp
 var mapInstance = GetComponent<MapInstance>();
 mapInstance.MapName = "facepunch.flatgrass";
 ```
 
-Changing `MapName` at runtime unloads the current map and loads the new one. Disabling the component unloads it and cancels any load in progress. `UnloadMap()` alone leaves the component enabled, so it loads again on the next update.
+Изменение `MapName` во время выполнения выгружает текущую карту и загружает новую. Отключение компонента выгружает её и отменяет любую выполняющуюся загрузку. Один только `UnloadMap()` оставляет компонент включённым, поэтому он загрузится снова при следующем обновлении.
 
 ```csharp
 mapInstance.OnMapLoaded += () => Log.Info( $"Map bounds: {mapInstance.Bounds}" );

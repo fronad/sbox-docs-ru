@@ -1,19 +1,20 @@
 ---
-title: "Events"
+title: "События"
 icon: "🛜"
 created: 2024-09-23
 updated: 2025-06-15
 ---
+<!-- translation-status: complete -->
 
-# Events
+# События
 
-You can broadcast and listen to events in your scene using interfaces.
+Вы можете транслировать события и подписываться на них в своей сцене с помощью интерфейсов.
 
-These events aren't sent over the network. They are sent to **active** Components and GameObjectSystems in your scene.
+Эти события не отправляются по сети. Они отправляются **активным** компонентам и GameObjectSystems вашей сцены.
 
-# Event Interface
+# Интерфейс события
 
-An event class is just a regular interface. You don't need to do anything else.
+Класс события — это просто обычный интерфейс. Больше ничего делать не нужно.
 
 ```csharp
 public interface IPlayerEvent
@@ -23,12 +24,12 @@ public interface IPlayerEvent
 ```
 
 ```csharp
-// Run an event telling everyone that playerThatSpawned has spawned
+// Запустить событие, сообщающее всем, что playerThatSpawned появился
 Scene.RunEvent<IPlayerEvent>( x => x.OnSpawned( playerThatSpawned ) );
 ```
 
 
-You can, however, derive from `ISceneEvent<T>`. This gives you a bit nicer syntax. Internally this is just calling `Scene.RunEvent` on the active scene.
+Однако вы можете унаследоваться от `ISceneEvent<T>`. Это даёт немного более приятный синтаксис. Внутри это просто вызов `Scene.RunEvent` для активной сцены.
 
 ```csharp
 public interface IPlayerEvent : ISceneEvent<IPlayerEvent>
@@ -41,14 +42,14 @@ public interface IPlayerEvent : ISceneEvent<IPlayerEvent>
 IPlayerEvent.Post( x => x.OnSpawned( playerThatSpawned ) );
 ```
 
-You can also post events to specific GameObjects with `PostToGameObject`, instead of every object in the scene.
+Также можно отправлять события конкретным GameObjects с помощью `PostToGameObject` вместо всех объектов сцены.
 
 ```csharp
 IPlayerEvent.PostToGameObject( player.GameObject, x => x.OnSpawned( player ) );
 ```
 
 
-If your event interface has many events and you don't want to have to implement them all, you can define defaults.
+Если в вашем интерфейсе события много событий и вы не хотите реализовывать их все, вы можете определить реализации по умолчанию.
 
 ```csharp
 public interface IPlayerEvent : ISceneEvent<IPlayerEvent>
@@ -68,36 +69,36 @@ public interface IPlayerEvent : ISceneEvent<IPlayerEvent>
 }
 ```
 
-# Broadcasting
+# Трансляция
 
-Scene.RunEvent is the entry point to broadcast an event. This isn't limited to interfaces.. here's some interesting stuff you can do.
+Scene.RunEvent — точка входа для трансляции события. Это не ограничивается интерфейсами.. вот несколько интересных вещей, которые можно сделать.
 
 ```csharp
-// tint all skinnedmodelrenderer's to red
+// покрасить все SkinnedModelRenderer в красный
 Scene.RunEvent<SkinnedModelRenderer>( x => x.Tint = Color.Red );
 
-// allow all listeners to change a value
+// позволить всем слушателям изменить значение
 float damage = 100.0f;
 Scene.RunEvent<IPlayerDamageMesser>( x => x.ModifyDamage( player, damageinfo, ref damage ) );
 
-// collect values
+// собрать значения
 List<Vector3> damagePoints = new ();
 Scene.RunEvent<IDamageProvider>( x => x.GetDamagePoint( damagePoints ) );
 ```
 
-# Listening
+# Прослушивание
 
-To listen, you just implement the interface you want to use. This could be an interface you have created, or could be one of the built in event classes.
+Чтобы слушать, просто реализуйте нужный интерфейс. Это может быть созданный вами интерфейс или один из встроенных классов событий.
 
 
 ```csharp
-// A component with the ISceneLoadingEvents interface, 
-// for listening to scene load events.
+// Компонент с интерфейсом ISceneLoadingEvents,
+// для прослушивания событий загрузки сцены.
 public class MyComponent : Component, ISceneLoadingEvents
 {
 	void ISceneLoadingEvents.AfterLoad( Scene scene )
 	{
-		// Called after scene has loaded
+		// Вызывается после загрузки сцены
 	}
 }
 ```
@@ -105,14 +106,14 @@ public class MyComponent : Component, ISceneLoadingEvents
 
 ```csharp
 //
-// A camera component weapon, which listens to IPlayerEvent.
+// Компонент-оружие камеры, который слушает IPlayerEvent.
 //
 public class CameraWeapon : BaseCombatWeapon, IPlayerEvent
 {
 	void IPlayerEvent.OnCameraMove( Player player, ref Angles angles )
 	{
-        // If the right mouse button down, stop them moving the view by moving the mouse
-        // because we're going to be zooming in and out using right mouse.
+        // Если нажата правая кнопка мыши, не даём им двигать вид движением мыши,
+        // потому что мы собираемся приближать и отдалять вид правой кнопкой мыши.
         if ( Input.Down( "attack2" ) )
 		{
 			angles = default;
@@ -124,6 +125,6 @@ public class CameraWeapon : BaseCombatWeapon, IPlayerEvent
 
 
 :::warning
-These events aren't available on Panels yet.
+Эти события пока недоступны на Panels.
 
 :::

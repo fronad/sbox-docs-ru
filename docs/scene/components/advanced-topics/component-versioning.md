@@ -1,15 +1,16 @@
 ---
-title: "Component Versioning"
+title: "Версионирование компонентов"
 icon: "🔢"
 created: 2024-01-09
 updated: 2024-11-07
 ---
+<!-- translation-status: complete -->
 
-# Component Versioning
+# Версионирование компонентов
 
-You can define upgraders for components. Useful when making a breaking change to a component such as property renaming, or new data structures.
+Вы можете определять апгрейдеры для компонентов. Это полезно при внесении критических изменений в компонент, например переименования свойств или новых структур данных.
 
-An example component upgrader is shown below:
+Пример апгрейдера компонента показан ниже:
 
 ```csharp
 public sealed class MyComponent : Component
@@ -21,7 +22,7 @@ public sealed class MyComponent : Component
 	public override int ComponentVersion => 2;
  
  	/// <summary>
-	/// Defines the first upgrade for MyComponent, which deletes StringProperty and replaces it with NewStringProperty.
+	/// Определяет первое обновление для MyComponent: удаляет StringProperty и заменяет его на NewStringProperty.
 	/// </summary>
 	/// <param name="json"></param>
 	[JsonUpgrader( typeof( MyComponent ), 1 )]
@@ -35,7 +36,7 @@ public sealed class MyComponent : Component
 	}
  
  	/// <summary>
-	/// Defines the second upgrade for MyComponent, which deletes NewStringProperty and replaces it with an array of strings, StringPropertyArray.
+	/// Определяет второе обновление для MyComponent: удаляет NewStringProperty и заменяет его массивом строк StringPropertyArray.
 	/// </summary>
 	/// <param name="json"></param>
 	[JsonUpgrader( typeof( MyComponent ), 2 )]
@@ -44,10 +45,10 @@ public sealed class MyComponent : Component
 		if ( !json.TryGetPropertyValue( "NewStringProperty", out var oldNode ) )
 			return;
 
-		// Deletes NewStringProperty
+		// Удаляет NewStringProperty
 		json.Remove( "NewStringProperty" );
 
-		// Creates a JsonArray object which we're going to put our old property inside of.
+		// Создаёт объект JsonArray, в который мы поместим наше старое свойство.
 		var jsonArray = new JsonArray
 		{
 			(string)oldNode
@@ -59,7 +60,7 @@ public sealed class MyComponent : Component
 ```
 
 
-Your component has a property called `ComponentVersion`, which by default is set to 0.  Make sure to set it to your newest version when you add an upgrader:
+У вашего компонента есть свойство `ComponentVersion`, по умолчанию равное 0. Не забудьте установить его на новейшую версию, когда добавляете апгрейдер:
 
 ```csharp
 public sealed class MyComponent : Component
@@ -69,4 +70,4 @@ public sealed class MyComponent : Component
 ```
 
 
-Upgrades are chained, so if you're a few versions out of date, it'll run every upgrade that has been missed.
+Апгрейды выстраиваются в цепочку, поэтому если вы отстали на несколько версий, будут выполнены все пропущенные обновления.

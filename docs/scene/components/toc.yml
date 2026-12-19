@@ -1,15 +1,15 @@
 items:
-- name: Advanced Topics
+- name: Продвинутые темы
   href: advanced-topics/
-- name: Async
+- name: Асинхронность
   href: async.md
-- name: Component Interfaces
+- name: Интерфейсы компонентов
   href: component-interfaces/
-- name: Component Methods
+- name: Методы компонента
   href: component-methods.md
-- name: Events
+- name: События
   href: events/
-- name: Execution Order
+- name: Порядок выполнения
   href: execution-order.md
-- name: Reference
+- name: Справочник
   href: reference/

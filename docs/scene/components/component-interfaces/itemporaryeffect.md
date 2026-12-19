@@ -4,26 +4,27 @@ icon: "auto_awesome"
 created: 2024-11-07
 updated: 2025-04-04
 ---
+<!-- translation-status: complete -->
 
 # ITemporaryEffect
 
-The interface Component.ITemporaryEffect is used on a component that comes to an end.
+Интерфейс Component.ITemporaryEffect используется для компонента, который подходит к концу.
 
 
 ```csharp
 	public interface ITemporaryEffect
 	{
-		// Should return true if the effect is active in a visible way
+		// Должен возвращать true, если эффект активен визуально
 		bool IsActive { get; }
 
-		// Indicates to the target object that we want it to die. If it's looping then
-		// it should stop now and put itself in a state where it will eventually die.
+		// Сообщает целевому объекту, что мы хотим его завершить. Если он зациклен, то
+		// он должен остановиться сейчас и перейти в состояние, в котором он в итоге завершится.
 		void DisableLooping() { }
 	}
 ```
 
 
-This is implemented on ParticleEffect and ParticleEmitter,  and returns true while they're emitting and have particles that are still alive.  It is also implemented on SoundPoint and returns true while the sound is playing.
+Он реализован в ParticleEffect и ParticleEmitter и возвращает true, пока они испускают частицы и имеют ещё живые частицы. Также он реализован в SoundPoint и возвращает true, пока звук воспроизводится.
 
 
-The intended usage of this interface is to allow you to check a temporary GameObject to see if it's finished being useful - in a generic way. This is how the TemporaryEffect component works.
+Предполагаемое использование этого интерфейса — позволить вам общим образом проверять временный GameObject на предмет того, закончил ли он быть полезным. Именно так работает компонент TemporaryEffect.

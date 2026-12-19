@@ -1,15 +1,15 @@
 ---
-title: "Advanced Topics"
+title: "Продвинутые темы"
 icon: "📄"
 created: 2024-11-07
 updated: 2024-11-07
 ---
+<!-- translation-status: complete -->
 
-# Advanced Topics
+# Продвинутые темы
 
-Deeper component topics for when you need more control over how components are defined and serialized.
+Более глубокие темы о компонентах для случаев, когда нужен больший контроль над тем, как компоненты определяются и сериализуются.
 
-## [Component Versioning](/scene/components/advanced-topics/component-versioning.md)
+## [Версионирование компонентов](/scene/components/advanced-topics/component-versioning.md)
 
-Define upgraders that migrate component data when you make breaking changes such as renaming properties.
-
+Определяйте апгрейдеры, которые переносят данные компонента при критических изменениях, например при переименовании свойств.

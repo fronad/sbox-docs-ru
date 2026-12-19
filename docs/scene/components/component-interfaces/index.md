@@ -1,18 +1,19 @@
 ---
-title: "Component Interfaces"
+title: "Интерфейсы компонентов"
 icon: "🧸"
 created: 2024-03-10
 updated: 2026-01-11
 ---
+<!-- translation-status: complete -->
 
-# Component Interfaces
+# Интерфейсы компонентов
 
-There are various interfaces that can be given to components for specific purposes.
+Есть различные интерфейсы, которые можно назначить компонентам для определённых целей.
 
 
 # ExecuteInEditor
 
-A component marked with `ExecuteInEditor` will also execute these methods in edit mode:
+Компонент, помеченный `ExecuteInEditor`, также будет выполнять эти методы в режиме редактирования:
 
 * [OnAwake](/scene/components/component-methods.md#onawake)
 * [OnEnabled](/scene/components/component-methods.md#onenabled)
@@ -21,7 +22,7 @@ A component marked with `ExecuteInEditor` will also execute these methods in edi
 * [OnFixedUpdate](/scene/components/component-methods.md#onfixedupdate)
 
 
-### Sample code
+### Пример кода
 
 ```csharp
 public sealed class ExecuteInEditorSample : Component, Component.ExecuteInEditor
@@ -45,18 +46,18 @@ public sealed class ExecuteInEditorSample : Component, Component.ExecuteInEditor
 
 # ICollisionListener
 
-A component with this interface can react to physics collisions.
+Компонент с этим интерфейсом может реагировать на физические столкновения.
 
 
 
-| Method | Description |
+| Метод | Описание |
 |--------|-------------|
-| `OnCollisionStart` | Called when this collider/rigidbody starts touching another collider. |
-| `OnCollisionUpdate` | Called once per physics step for every collider being touched, while the collision is awake. Sleeping contacts don't send updates - use `Collider.Touching` to track resting contacts. |
-| `OnCollisionStop` | Called when this collider/rigidbody stops touching another collider. |
+| `OnCollisionStart` | Вызывается, когда этот коллайдер/Rigidbody начинает касаться другого коллайдера. |
+| `OnCollisionUpdate` | Вызывается один раз за шаг физики для каждого затрагиваемого коллайдера, пока столкновение активно. Спящие контакты не отправляют обновления — используйте `Collider.Touching` для отслеживания покоящихся контактов. |
+| `OnCollisionStop` | Вызывается, когда этот коллайдер/Rigidbody перестаёт касаться другого коллайдера. |
 
 
-### Sample code
+### Пример кода
 
 ```csharp
 public sealed class CollisionListenerSample : Component, Component.ICollisionListener
@@ -85,17 +86,17 @@ public sealed class CollisionListenerSample : Component, Component.ICollisionLis
 
 # ITriggerListener
 
-A component with this interface can react to trigger interactions.
+Компонент с этим интерфейсом может реагировать на взаимодействия с триггерами.
 
 
 
-| Method | Description |
+| Метод | Описание |
 |--------|-------------|
-| `OnTriggerEnter` | Called when a collider enters the trigger. |
-| `OnTriggerExit` | Called when a collider stops touching the trigger. |
+| `OnTriggerEnter` | Вызывается, когда коллайдер входит в триггер. |
+| `OnTriggerExit` | Вызывается, когда коллайдер перестаёт касаться триггера. |
 
 
-### Sample code
+### Пример кода
 
 ```csharp
 public sealed class TriggerListenerSample : Component, Component.ITriggerListener
@@ -119,16 +120,16 @@ public sealed class TriggerListenerSample : Component, Component.ITriggerListene
 
 # IDamageable
 
-A helper interface to mark components that can be damaged by something.
+Вспомогательный интерфейс для пометки компонентов, которым можно нанести урон.
 
 
 
-| Method | Description |
+| Метод | Описание |
 |--------|-------------|
-| `OnDamage` | The method you invoke when damaging something marked with IDamageable |
+| `OnDamage` | Метод, который вы вызываете при нанесении урона чему-либо, помеченному IDamageable |
 
 
-### Sample code
+### Пример кода
 
 ```csharp
 public sealed class SampleDamageable : Component, Component.IDamageable
@@ -177,9 +178,9 @@ public sealed class ClickToDamage : Component
 
 # INetworkListener
 
-A component with this interface can react to [📆 Network Events](/networking/network-events.md#inetworklistener).
+Компонент с этим интерфейсом может реагировать на [📆 Сетевые события](/networking/network-events.md#inetworklistener).
 
 
 # INetworkSpawn
 
-A component with this interface can react to [📆 Network Events](/networking/network-events.md#inetworkspawn)
+Компонент с этим интерфейсом может реагировать на [📆 Сетевые события](/networking/network-events.md#inetworkspawn)

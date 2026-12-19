@@ -4,17 +4,18 @@ icon: "🚪"
 created: 2024-09-27
 updated: 2026-12-09
 ---
+<!-- translation-status: complete -->
 
 # ISceneStartup
 
-This event interface allows you to listen to Scene startup events. These events run on every scene change, including:
+Этот интерфейс события позволяет прослушивать события запуска сцены. Эти события выполняются при каждой смене сцены, включая:
 
 
-1. In editor, when pressing play
-2. In game, when loading a game or changing scene
-3. In game, when joining a server
+1. В редакторе — при нажатии play
+2. В игре — при загрузке игры или смене сцены
+3. В игре — при присоединении к серверу
 
-The host events only run on the host.
+События хоста выполняются только на хосте.
 
 
 ```csharp
@@ -29,44 +30,44 @@ public interface ISceneStartup : ISceneEvent<ISceneStartup>
 
 ## OnHostPreInitialize
 
-Called before the scene is loaded on the host. The scene is empty at this point.
+Вызывается до загрузки сцены на хосте. В этот момент сцена пуста.
 
-Note that you'll only really ever see this called on GameObjectSystems. This is because at this point no Components exist in the scene.
+Учтите, что вы практически всегда увидите этот вызов только у GameObjectSystems. Это потому, что на этом этапе в сцене нет ни одного Component.
 
 
 ## OnHostInitialize
 
-Called after the scene is loaded on the host. You can now access and modify all of the GameObjects and Components in the Scene.
+Вызывается после загрузки сцены на хосте. Теперь вы можете получать доступ ко всем GameObjects и Components сцены и изменять их.
 
 
 
 :::success
-This is a good place for the host to spawn common things. For example, if you have a common Camera prefab, this is a good place to spawn it.
+Это хорошее место для хоста, чтобы спавнить общие объекты. Например, если у вас есть общий префаб камеры, это хорошее место для его спавна.
 
 :::
 
 
 ## OnClientInitialize
 
-Called after the scene is loaded, on both the host and client. This won't be called on a Dedicated Server.
+Вызывается после загрузки сцены как на хосте, так и на клиенте. Не будет вызван на выделенном сервере.
 
 
 :::success
-This is a good place to spawn clientside only things.
+Это хорошее место для спавна вещей, предназначенных только для клиента.
 
-Don't forget to mark these things as not networked - because otherwise if your client is also the lobby host, the scene will be snapshotted and sent to clients, along with whatever you spawn here.
+Не забудьте пометить эти вещи как не сетевые — потому что иначе, если ваш клиент также является хостом лобби, сцена будет снята как снимок и отправлена клиентам вместе со всем, что вы здесь заспавнили.
 
 :::
 
 
 
 :::info
-We're using the term host here, which can be easily misinterpreted. By host we are referring to the computer in charge of the game. This could be the player in a singleplayer game, a dedicated server host, or a host in a lobby. Basically anyone but a client connected to a server.
+Здесь мы используем термин host, который легко неверно истолковать. Под host мы подразумеваем компьютер, управляющий игрой. Это может быть игрок в одиночной игре, хост выделенного сервера или хост в лобби. В общем, кто угодно, кроме клиента, подключённого к серверу.
 
 :::
 
 
-# Examples
+# Примеры
 
 ```csharp
 public sealed class MyGameManager : GameObjectSystem<MyGameManager>, ISceneStartup
@@ -77,8 +78,8 @@ public sealed class MyGameManager : GameObjectSystem<MyGameManager>, ISceneStart
 
 	void ISceneStartup.OnHostInitialize()
 	{
-		// If we're not hosting a lobby, start hosting one
-		// so that people can join this game.
+		// Если мы не размещаем лобби, начнём его размещать,
+		// чтобы игроки могли присоединиться к этой игре.
 		Networking.CreateLobby();
 	}
 }

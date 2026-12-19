@@ -1,27 +1,28 @@
 ---
-title: "Component Methods"
+title: "Методы компонента"
 icon: "👷"
 created: 2023-12-28
 updated: 2026-12-09
 ---
+<!-- translation-status: complete -->
 
-# Component Methods
+# Методы компонента
 
-When creating a component there are a number of methods you can override and implement.
+При создании компонента есть ряд методов, которые вы можете переопределить и реализовать.
 
 
 :::info
-Note that for the component be enabled, its GameObject and all of their ancestors need to be enabled too. The GameObject will be considered disabled if one of its ancestor GameObjects is not enabled.
+Обратите внимание: чтобы компонент был включён, его GameObject и все его предки также должны быть включены. GameObject считается отключённым, если хотя бы один из его родительских GameObjects не включён.
 
 :::
 
 # OnLoad (async)
 
-This is called after deserialization and is meant for a place for the component to "load". When loading a scene, the loading screen will stay open and the game won't start until all components `OnLoad` tasks are complete. 
+Вызывается после десериализации и предназначен для того, чтобы компонент мог «загрузиться». При загрузке сцены экран загрузки остаётся открытым, и игра не начинается, пока не завершатся задачи `OnLoad` всех компонентов.
 
-Unlike other methods (except `OnDestroy`), this one will execute even if the component is inactive. You may need to check `Component.Active` if you don't want the OnLoad to execute on inactive components.
+В отличие от других методов (кроме `OnDestroy`), этот выполняется, даже если компонент неактивен. Возможно, вам нужно проверить `Component.Active`, если вы не хотите, чтобы OnLoad выполнялся для неактивных компонентов.
 
-If your component is doing something special, such as generating a procedural level, you can override this on your component to do this in the loadscreen.
+Если ваш компонент делает что-то особенное, например генерирует процедурный уровень, вы можете переопределить этот метод в компоненте, чтобы сделать это во время экрана загрузки.
 
 ```csharp
 protected override async Task OnLoad()
@@ -31,7 +32,7 @@ protected override async Task OnLoad()
 }
 ```
 
-There's also an overload that gives you a `LoadingContext`, so you can title your own task instead of stomping the whole loading screen.
+Также есть перегрузка, которая даёт вам `LoadingContext`, чтобы вы могли задать заголовок для своей задачи вместо перезаписи всего экрана загрузки.
 
 ```csharp
 protected override async Task OnLoad( LoadingContext context )
@@ -41,9 +42,9 @@ protected override async Task OnLoad( LoadingContext context )
 }
 ```
 
-## Failing a Load
+## Провал загрузки
 
-Throw `SceneLoadException` from `OnLoad` when the game can't be played without what it was loading. The load fails, and in a game that means leaving with its message.
+Бросьте `SceneLoadException` из `OnLoad`, когда игра не может работать без того, что загружалось. Загрузка не удаётся, и в игре это означает выход с её сообщением.
 
 ```csharp
 protected override async Task OnLoad( LoadingContext context )
@@ -57,47 +58,47 @@ protected override async Task OnLoad( LoadingContext context )
 
 
 :::info
-Internally this is where `MapInstance` downloads and loads the map, and throws `SceneLoadException` if it fails.
+Внутри именно здесь `MapInstance` скачивает и загружает карту и выбрасывает `SceneLoadException`, если это не удалось.
 
 :::
 
 # OnAwake
 
-Called once when the component is created, but only if our parent GameObject is enabled. This is called after deserialization and loading.
+Вызывается один раз при создании компонента, но только если родительский GameObject включён. Вызывается после десериализации и загрузки.
 
 # OnStart
 
-Called when the component is enabled for the first time. Should always get called before the first `OnFixedUpdate`.
+Вызывается, когда компонент впервые включается. Должен всегда вызываться до первого `OnFixedUpdate`.
 
 # OnEnabled
 
-Called when the component is enabled. 
+Вызывается при включении компонента.
 
 # OnUpdate
 
-Called every frame.
+Вызывается каждый кадр.
 
 # OnPreRender
 
 :::info
-This method is not called on dedicated servers.
+Этот метод не вызывается на выделенных серверах.
 
 :::
 
-Called every frame, right before rendering is about to take place.
+Вызывается каждый кадр непосредственно перед рендерингом.
 
-This is called after animation bones have been calculated, so it usually a good place to do things that count on that.
+Вызывается после расчёта костей анимации, поэтому обычно это хорошее место для действий, которые от этого зависят.
 
 # OnFixedUpdate
 
-Called every fixed timestep.
+Вызывается каждый фиксированный шаг времени.
 
-In general, it's wise to use a fixed update for things like player movement (the built in Character Controller does this). This reduces the amount of traces a client is doing every frame, and if your client is too performant, the move deltas per frame can be so small that they create problems. 
+В целом разумно использовать фиксированное обновление для таких вещей, как движение игрока (встроенный Character Controller делает это). Это уменьшает количество трассировок, выполняемых клиентом каждый кадр, а если ваш клиент слишком производительный, дельты перемещения за кадр могут быть настолько малы, что это создаёт проблемы.
 
 # OnDisabled
 
-Called when the component is disabled.
+Вызывается при отключении компонента.
 
 # OnDestroy
 
-Called when the component is destroyed. This method will be called even if the component was never enabled.
+Вызывается при уничтожении компонента. Этот метод будет вызван, даже если компонент никогда не был включён.
